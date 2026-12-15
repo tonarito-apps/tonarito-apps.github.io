@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoTrackpad｜iPhoneがMacのトラックパッドとキーボードに</title>
+<meta name="description" content="RemoTrackpadは、iPhoneをMacのトラックパッドとキーボードにするアプリです。Macの画面を見ながら、手元のiPhoneで操作できます。Mac用のRemoTrackpadはこのページからダウンロードできます。">
+<meta name="theme-color" content="#e8e9ec">
+<link rel="canonical" href="https://tonarito-apps.github.io/remotrackpad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemoTrackpad">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://tonarito-apps.github.io/remotrackpad/">
+<meta property="og:title" content="RemoTrackpad｜iPhoneがMacのトラックパッドとキーボードに">
+<meta property="og:description" content="RemoTrackpadは、iPhoneをMacのトラックパッドとキーボードにするアプリです。Macの画面を見ながら、手元のiPhoneで操作できます。">
+<meta property="og:image" content="https://tonarito-apps.github.io/remotrackpad/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site-b.css">
+</head>
+<body class="b">
+
+<header class="top">
+  <a class="brand" href="#">
+    <img src="assets/icon.svg" alt="" width="34" height="34">
+    <span>RemoTrackpad</span>
+  </a>
+  <nav aria-label="ページ内">
+    <a href="#gestures">できること</a>
+    <a href="#videos">動画</a>
+    <a href="#connect">つなぎ方</a>
+    <a href="#faq">質問</a>
+    <a href="support/">サポート</a>
+    <a class="btn small" href="#download">ダウンロード</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>iPhoneがMacのトラックパッドとキーボードになります</h1>
+    <p class="lead">iPhoneの上半分にMacの画面、下半分にキーボードとトラックパッドが出ます。ソファでも外出先でも、手元のiPhoneからMacを操作できます。</p>
+    <div class="actions">
+      <a class="btn with-icon" href="https://github.com/tonarito-apps/RemoTrackpad/releases/latest"><img src="assets/icon.svg" width="28" height="28" alt="">Mac用をダウンロード</a>
+      <a class="badge" href="https://apps.apple.com/jp/app/remotrackpad/id6833307389"><img src="assets/app-store-badge-ja.svg" width="136" height="50" alt="App Storeからダウンロード（iPhone用）"></a>
+    </div>
+    <p class="fine">Mac用（バージョン1.2.4）はmacOS 14以降で、Apple SiliconとIntelの両方で動きます。iPhone用はiOS 17以降です。</p>
+  </div>
+
+  <div class="demo-wrap">
+    <div class="device phone demo" id="demo"><div class="screen">
+      <img src="assets/screen-main.webp" width="900" height="1957" alt="">
+      <div class="mac" aria-hidden="true">
+        <div class="win practice">
+          <div class="bar"><i></i><i></i><i></i><b>はじめの練習</b></div>
+          <ul>
+            <li data-task="move"><span class="tick"></span>ポインタを動かす</li>
+            <li data-task="click"><span class="tick"></span>クリックする</li>
+            <li data-task="scroll"><span class="tick"></span>スクロールする</li>
+          </ul>
+          <p class="done">全部できました</p>
+        </div>
+        <div class="win reading">
+          <div class="bar"><i></i><i></i><i></i><b>読みもの</b></div>
+          <div class="clip"><div class="roll">
+            <p><b>1本指でなぞる</b>ポインタを動かす</p>
+            <p><b>タップ</b>クリック</p>
+            <p><b>2本指でタップ</b>右クリック</p>
+            <p><b>2本指でなぞる</b>スクロール</p>
+            <p><b>3本指でなぞる</b>ドラッグ</p>
+            <p><b>2本指で広げる</b>画面を拡大</p>
+            <p><b>4本指で左右</b>操作スペース</p>
+            <p><b>4本指で上</b>ミッションコントロール</p>
+          </div></div>
+        </div>
+        <span class="ring"></span>
+        <svg class="pointer" viewBox="0 0 14 20"><path d="M1 1v15.5l4-3.6 2.6 6 2.3-1-2.6-5.9H13z" fill="#111" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="pad" role="application" tabindex="0" aria-label="トラックパッドの見本。なぞるとポインタが動きます"><span class="finger"></span></div>
+    </div></div>
+    <p class="hint" id="demo-hint">下のトラックパッドをなぞってみてください。<br>このページの中で動く見本です</p>
+  </div>
+</section>
+
+<section class="band" id="gestures">
+  <div class="split">
+    <div>
+      <h2>3本指のドラッグまで再現したトラックパッド</h2>
+      <p>Macのトラックパッドの操作感をiPhoneで再現しました。スクロールや右クリックだけでなく、3本指のドラッグや4本指で払う操作スペースの切り替えまで使えます。</p>
+      <p>端から払って戻るなど、Macのトラックパッドにはない操作もあります。</p>
+      <p>ほとんどの操作は、トラックパッドの部分でもMacの画面の部分でも使えます。</p>
+    </div>
+    <ul class="gest">
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ga-trace" cx="31" cy="17" r="3.4" fill="#fff" stroke="none"/><path class="ga-draw" pathLength="1" d="M11 36c3-9 8-14 15-17"/></svg></span><div><h3>1本指でなぞる</h3><p>ポインタを動かす</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ga-press" cx="24" cy="24" r="3.4" fill="#fff" stroke="none"/><circle class="ga-ring" cx="24" cy="24" r="9"/><circle class="ga-ring ga-soft" cx="24" cy="24" r="14.5" opacity="0.45"/></svg></span><div><h3>タップ</h3><p>クリック。2回でダブルクリック</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ga-press" cx="16" cy="24" r="3.4" fill="#fff" stroke="none"/><circle class="ga-press" cx="32" cy="24" r="3.4" fill="#fff" stroke="none"/><circle class="ga-ring" cx="16" cy="24" r="7.5"/><circle class="ga-ring" cx="32" cy="24" r="7.5"/></svg></span><div><h3>2本指でタップ</h3><p>右クリック</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ga-sway ga-v" cx="13" cy="24" r="3.4" fill="#fff" stroke="none"/><circle class="ga-sway ga-v" cx="24" cy="24" r="3.4" fill="#fff" stroke="none"/><path d="M37 12v24M33 16l4-4 4 4M33 32l4 4 4-4"/></svg></span><div><h3>2本指でなぞる</h3><p>スクロール</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ga-swipe" style="--fx:-2px;--tx:6px"><circle cx="12" cy="17" r="3.4" fill="#fff" stroke="none"/><circle cx="22" cy="17" r="3.4" fill="#fff" stroke="none"/><circle cx="32" cy="17" r="3.4" fill="#fff" stroke="none"/></g><path d="M10 32h26M31 27l5 5-5 5"/></svg></span><div><h3>3本指でなぞる</h3><p>ドラッグ。指を全部離すとドロップ</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ga-swipe" style="--fx:2.5px;--fy:-2.5px" cx="19" cy="29" r="3.4" fill="#fff" stroke="none"/><circle class="ga-swipe" style="--fx:-2.5px;--fy:2.5px" cx="29" cy="19" r="3.4" fill="#fff" stroke="none"/><path d="M15 33l-6 6M9 33v6h6M33 15l6-6M33 9h6v6"/></svg></span><div><h3>2本指で広げる</h3><p>Macの画面を拡大</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ga-sway ga-h"><circle cx="11" cy="17" r="3.1" fill="#fff" stroke="none"/><circle cx="19.7" cy="17" r="3.1" fill="#fff" stroke="none"/><circle cx="28.3" cy="17" r="3.1" fill="#fff" stroke="none"/><circle cx="37" cy="17" r="3.1" fill="#fff" stroke="none"/></g><path d="M10 32h28M15 27l-5 5 5 5M33 27l5 5-5 5"/></svg></span><div><h3>4本指で左右に払う</h3><p>操作スペースの切り替え</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ga-swipe" style="--fy:3px;--ty:-2.5px"><circle cx="11" cy="35" r="3.1" fill="#fff" stroke="none"/><circle cx="19.7" cy="35" r="3.1" fill="#fff" stroke="none"/><circle cx="28.3" cy="35" r="3.1" fill="#fff" stroke="none"/><circle cx="37" cy="35" r="3.1" fill="#fff" stroke="none"/></g><path d="M24 26V9M18 15l6-6 6 6"/></svg></span><div><h3>4本指で上に払う</h3><p>ミッションコントロール</p></div></li>
+      <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9v30"/><circle class="ga-swipe" style="--fx:-5px;--tx:1px" cx="19" cy="24" r="3.4" fill="#fff" stroke="none"/><path d="M25 24h14M34 19l5 5-5 5"/></svg></span><div><h3>左右の端から内側へ払う</h3><p>ブラウザの戻る・進む</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="keyboard">
+  <div class="split flip">
+    <div>
+      <h2>MacBookと同じ並びのキーボード</h2>
+      <p>US配列とJIS配列を選べます。どちらもキーの印字どおりに入力できます。</p>
+      <ul class="rows">
+        <li><span class="keys"><kbd>⌘</kbd><kbd>⌥</kbd><kbd>⌃</kbd><kbd>⇧</kbd></span>は1回タップすると次の1回だけ有効になり、すばやく2回タップすると固定されます</li>
+        <li><span class="keys"><kbd>F1</kbd></span>から<span class="keys"><kbd>F12</kbd></span>は明るさ・Spotlight・再生・音量など。<span class="keys"><kbd>F5</kbd></span>はiPhoneのキーボード、<span class="keys"><kbd>F6</kbd></span>は全画面</li>
+        <li>iPhoneのキーボード（フリック入力・音声入力）でも入力できます</li>
+        <li>iPhoneにつないだBluetoothキーボードもMacのキーボードとして使えます</li>
+      </ul>
+    </div>
+    <div class="keyboards">
+      <figure>
+        <figcaption>US配列</figcaption>
+        <div class="device keys"><img src="assets/screen-keys-us.webp" width="1064" height="549" loading="lazy" alt="US配列のキーボード"></div>
+      </figure>
+      <figure>
+        <figcaption>JIS配列</figcaption>
+        <div class="device keys"><img src="assets/screen-keys-jis.webp" width="1064" height="549" loading="lazy" alt="JIS配列のキーボード"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="full">
+  <div class="split">
+    <div>
+      <h2>Macの画面を全画面で使えます</h2>
+      <p>キーボードとトラックパッドを隠すと、iPhoneいっぱいにMacの画面が映ります。画面をそのままなぞって操作できます。</p>
+      <ul class="rows">
+        <li>画面の角に<span class="keys"><kbd>⌘</kbd><kbd>space</kbd><kbd>tab</kbd><kbd>return</kbd><kbd>delete</kbd><kbd>esc</kbd></span>と矢印のキーを表示できます</li>
+        <li>表示するキーは選べて、並べ替えもできます</li>
+        <li>ボタンの大きさは、最小から特大までの5段階です</li>
+        <li>iPhoneのキーボードも、角のボタンから出せます</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="device phone-wide"><img src="assets/screen-full.webp" width="1400" height="644" loading="lazy" alt="横向きで全画面にしたRemoTrackpad。Macの画面がiPhoneいっぱいに映り、左下の角にキーのボタンが並んでいる"></div>
+      <figcaption>横向きで全画面にしたところ。左下の角にキーが並びます。キーは長押しして動かすと、4つの角のどこにでも移動できます</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="glasses">
+  <h2 class="wide">ARグラスや外部ディスプレイにMacの画面を映せます</h2>
+  <p>つなぐと、Macの画面をARグラスや外部ディスプレイにだけ映して、iPhoneをキーボードとトラックパッドにできます。</p>
+  <div class="photos">
+    <figure class="big">
+      <img src="assets/photo-duo-open.webp" width="1600" height="1067" loading="lazy" alt="ARグラスをつないだiPhone Duo。画面いっぱいにキーボードとトラックパッドが出ている">
+      <figcaption>ARグラスをつないだiPhone Duo（開いた状態）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/photo-duo-closed.webp" width="1600" height="1067" loading="lazy" alt="ARグラスをつないだiPhone Duo。閉じた状態">
+      <figcaption>閉じた状態</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/photo-through-glasses.webp" width="1600" height="900" loading="lazy" alt="ARグラス越しに見たMacの画面">
+      <figcaption>ARグラス越しに見たMacの画面</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="split flip">
+    <div>
+      <h2>ほかにもできること</h2>
+      <ul class="more">
+        <li><h3>画面を拡大</h3><p>Macの画面を2本指で広げると拡大できます。細かい文字を読むときに使えます。</p></li>
+        <li><h3>Macの音</h3><p>Macの音をiPhoneで聞けます。</p></li>
+        <li><h3>解像度と画質</h3><p>解像度とビットレートを設定で選べます。文字がぼやけるときは、解像度を上げてください。</p></li>
+        <li><h3>キーの振動</h3><p>キーを押したときの振動の強さを選べます。</p></li>
+        <li><h3>アプリの中からアップデート</h3><p>Mac用は、アプリの中からアップデートできます。iPhone用のアプリにもお知らせが出ます。</p></li>
+        <li><h3>見本で試す</h3><p>Macがなくても、最初の画面の「見本で試す」で操作を試せます。</p></li>
+      </ul>
+    </div>
+    <figure>
+      <div class="device phone still"><img src="assets/screen-settings.webp" width="900" height="1957" loading="lazy" alt="RemoTrackpadの設定の画面。解像度、ビットレート、全画面のボタンの位置などを選べる"></div>
+      <figcaption>設定の画面。解像度や全画面のボタンをここで選びます</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="tune">
+  <h2>使い方に合わせて選べます</h2>
+  <ul class="feat">
+    <li>
+      <div class="pa res"><span class="word">Aa</span><span class="num"><b>1920</b><b>3840</b></span><span class="cap">解像度</span></div>
+      <h3>解像度</h3>
+      <p>1920・2560・3840から選べます。3840は拡大してもくっきり映ります</p>
+    </li>
+    <li>
+      <div class="pa macs"><span class="row"><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="28" height="18" rx="2.5"/><path d="M2 25h36"/></svg><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="28" height="18" rx="2.5"/><path d="M2 25h36"/></svg><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="28" height="18" rx="2.5"/><path d="M2 25h36"/></svg></span><span class="cap">複数のMac</span></div>
+      <h3>複数のMac</h3>
+      <p>登録しておいて、設定の一覧から切り替えられます</p>
+    </li>
+    <li>
+      <div class="pa ext"><span class="phone"></span><svg class="glasses" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="12" r="9"/><circle cx="45" cy="12" r="9"/><path d="M24 12h12"/></svg><span class="scr"></span><span class="cap">ARグラス・外部ディスプレイ</span></div>
+      <h3>ARグラス・外部ディスプレイ</h3>
+      <p>つなぐと、Macの画面だけを映すこともできます</p>
+    </li>
+    <li>
+      <div class="pa more-keys"><span class="row"><i>⌘</i><i>␣</i><i>tab</i><i>⏎</i><i>⌫</i><i>esc</i></span><span class="cap">全画面の角のキー</span></div>
+      <h3>全画面の角のキー</h3>
+      <p>よく使うキーを選んで並べられます</p>
+    </li>
+  </ul>
+</section>
+
+<section class="band" id="clips">
+  <h2 class="wide">使っている様子</h2>
+  <div class="clips">
+    <figure>
+      <video src="assets/clip-swipe.mp4" poster="assets/clip-swipe.webp" width="800" height="500" muted loop playsinline preload="none" aria-label="iPhone Duoの上で4本指を払うと、うしろのMacの画面が切り替わる"></video>
+      <figcaption>4本指で払うと、Macの操作スペースが切り替わります</figcaption>
+    </figure>
+    <figure>
+      <video src="assets/clip-type.mp4" poster="assets/clip-type.webp" width="800" height="500" muted loop playsinline preload="none" aria-label="折ったiPhone Duoの下半分のキーボードを指で打っている"></video>
+      <figcaption>折ったiPhone Duoで、下半分のキーボードを打つ</figcaption>
+    </figure>
+    <figure>
+      <video src="assets/clip-glasses.mp4" poster="assets/clip-glasses.webp" width="800" height="500" muted loop playsinline preload="none" aria-label="ARグラスをつないだiPhone Duoを、トラックパッドとして指でなぞっている"></video>
+      <figcaption>ARグラスをつないで、iPhone Duoをトラックパッドに</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="videos">
+    <div>
+      <a class="yt-mark" href="https://www.youtube.com/@tonariniwa"><img src="assets/youtube-icon.png" width="217" height="186" loading="lazy" alt="YouTubeのチャンネル（トナリ / コトノハト）を開く"></a>
+      <h2>YouTubeでくわしく紹介しています</h2>
+      <p>作者のトナリが自分のチャンネル（トナリ / コトノハト）で公開している動画です。</p>
+    </div>
+    <a href="https://youtu.be/mUpd4ydi8fA">
+      <img src="assets/yt-mUpd4ydi8fA.webp" width="960" height="540" loading="lazy" alt="">
+      <span>【設計書つき】iPhone DuoでMacを動かす自作アプリ、ARグラスにつないだら○○でした【RemoTrackpad】</span>
+    </a>
+    <a href="https://youtu.be/FRqgUmB5oKk">
+      <img src="assets/yt-FRqgUmB5oKk.webp" width="960" height="540" loading="lazy" alt="">
+      <span>【実用◎】iPhone Duo、自作アプリで○○になりました！これは重宝します【リモートデスクトップ】</span>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="connect">
+  <h2>使いはじめる前の4ステップ</h2>
+  <ol class="steps">
+    <li><span class="tile official"><img src="assets/tailscale-icon.svg" width="56" height="56" alt="Tailscale"></span><div><h3><kbd>1</kbd>Tailscaleを入れる</h3><p><span>iPhoneとMacの</span><span>両方に入れて、</span><span>同じアカウントで</span><span>ログインします</span></p></div></li>
+    <li><span class="tile"><img src="assets/icon.svg" width="56" height="56" alt=""></span><div><h3><kbd>2</kbd>Mac用のアプリを入れる</h3><p><span>このページから</span><span>ダウンロードして、</span><span>Macに入れます</span></p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="11" rx="5.5"/><circle cx="32" cy="16.5" r="2.8" fill="#fff" stroke="none"/><rect x="10" y="26" width="28" height="11" rx="5.5"/><circle cx="32" cy="31.5" r="2.8" fill="#fff" stroke="none"/></svg></span><div><h3><kbd>3</kbd>Macで2つ許可する</h3><p><span>次の2つを許可します</span><br><span>画面とシステムオーディオの録音</span><br><span>アクセシビリティ</span></p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="10" height="10" rx="1.5"/><rect x="27" y="11" width="10" height="10" rx="1.5"/><rect x="11" y="27" width="10" height="10" rx="1.5"/><path d="M27 27h4v4M37 27v3M27 37h3M35 35h2v2"/></svg></span><div><h3><kbd>4</kbd>QRコードでつなぐ</h3><p><span>Macのメニューバーから</span><span>QRコードを表示して、</span><span>iPhoneのアプリで</span><span>読み取ります</span></p></div></li>
+  </ol>
+  <p class="after">iPhone用のアプリをはじめて開くと、この手順を順番に案内します。QRコードのかわりに、MacでコピーしたURLをiPhoneに貼り付けてつなぐこともできます。</p>
+  <p class="after">くわしい手順は、<a href="setup/">Tailscaleの入れ方から説明した「はじめてのつなぎ方」</a>にまとめています。</p>
+</section>
+
+<section class="band" id="safety">
+  <h2>つながるのは自分のMacだけです</h2>
+  <ul class="points">
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="13" width="24" height="16" rx="2.5"/><path d="M8 34h32"/></svg></span><div><h3>つなぐ先は、自分のTailscaleのネットワークにあるMacだけです</h3><p>Mac側はTailscaleのアドレスでしか待ち受けません</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="22" width="22" height="15" rx="3"/><path d="M18 22v-4a6 6 0 0 1 12 0v4"/></svg></span><div><h3>つなぐたびに合言葉を確かめます</h3><p>合言葉はMacのキーチェーンに保存します</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10l11 4v9c0 7-4.6 12-11 15-6.4-3-11-8-11-15v-9z"/><path d="M19 24l3.5 3.5 6.5-7"/></svg></span><div><h3>開発者のサーバーは経由しません</h3><p>通信はTailscaleが暗号化します</p></div></li>
+  </ul>
+</section>
+
+<section class="band" id="faq">
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details>
+      <summary>お金はかかりますか？</summary>
+      <p>無料で使いはじめられます。Mac用のアプリも無料です。Tailscaleは、仕事以外で個人が使う分は無料です。</p>
+      <p>次の機能は買い切りです。一度買えば、月額の支払いはありません。値段は、<a href="https://apps.apple.com/jp/app/remotrackpad/id6833307389">App StoreのRemoTrackpadのページ</a>で確認できます。</p>
+      <ul>
+        <li>解像度2560と3840、ビットレート30Mbps（無料は解像度1920・ビットレート15Mbpsまで）</li>
+        <li>複数のMacを登録して切り替える（無料は1台まで）</li>
+        <li>ARグラスと外部ディスプレイにMacの画面を映す</li>
+        <li>全画面のときに並べるキーを4種類以上選ぶ（無料は3種類まで）</li>
+      </ul>
+    </details>
+    <details>
+      <summary>家の外からも使えますか？</summary>
+      <p>使えます。iPhoneとMacはTailscaleでつながるので、同じWi-Fiにつないでいなくても使えます。</p>
+      <p>Mac本体がスリープしていると、つながりません。Macがロックされているときに、iPhoneからロックを解除することもできません。</p>
+    </details>
+    <details>
+      <summary>Macの音は聞けますか？</summary>
+      <p>聞けます。Macの音が、iPhoneから鳴ります。</p>
+    </details>
+    <details>
+      <summary>日本語は打てますか？</summary>
+      <p>打てます。キーボードはUS配列とJIS配列から選べます。iPhoneのキーボード（フリック入力・音声入力）でも打てます。</p>
+      <p>iPhoneにつないだBluetoothキーボードも、そのままMacのキーボードとして使えます。日本語の変換には、Macの日本語入力を使います。</p>
+    </details>
+    <details>
+      <summary>Macがなくても試せますか？</summary>
+      <p>試せます。iPhone用のアプリの最初の画面にある「見本で試す」から、アプリの中の見本の画面を、トラックパッドとキーボードで操作できます。</p>
+    </details>
+    <details>
+      <summary>つながらないときは</summary>
+      <p><a href="setup/#trouble">「はじめてのつなぎ方」の「つながらないとき」</a>に、確かめることを順番にまとめています。</p>
+    </details>
+  </div>
+</section>
+
+<section class="band download" id="download">
+  <div class="split top-align">
+    <div>
+      <img class="hero-icon" src="assets/icon.svg" width="72" height="72" alt="">
+      <h2>Mac用のRemoTrackpadをダウンロード</h2>
+      <div class="actions">
+        <a class="btn with-icon" href="https://github.com/tonarito-apps/RemoTrackpad/releases/latest"><img src="assets/icon.svg" width="28" height="28" alt="">Mac用をダウンロード</a>
+      </div>
+      <p>iPhone用は<a href="https://apps.apple.com/jp/app/remotrackpad/id6833307389">App StoreのRemoTrackpadのページ</a>からインストールできます。</p>
+      <p>ダウンロードしたzipを開き、RemoTrackpadを「アプリケーション」フォルダに入れて起動します。メニューバーにアイコンが出たら、Macで2つの項目を許可すれば、準備は完了です。</p>
+    </div>
+    <div class="need">
+    <div>
+      <h3>用意するもの</h3>
+      <ul class="rows">
+        <li>macOS 14以降のMac（Apple SiliconとIntel）</li>
+        <li>iOS 17以降のiPhone</li>
+        <li>Tailscale（iPhoneとMacの両方に入れます）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>できないこと</h3>
+      <ul class="rows">
+        <li>ロックされているMacのロック解除</li>
+        <li>パスワードの入力欄など、Macが入力を保護している場所では、文字を入力できないことがあります</li>
+        <li>同時につなげるのは1台だけです</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+  <details>
+    <summary>署名と、ファイルの確認方法</summary>
+    <p>アプリはAppleのDeveloper IDで署名し、Appleの公証を受けています。配布場所はGitHubです。</p>
+    <p>バージョン1.2.4のzipのSHA-256</p>
+    <code>95be0f035d428636f05aa71dd96b7eb2708f418d437a84ee7f583042d4e95620</code>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <nav aria-label="サポート">
+    <a href="support/">サポート（問い合わせ・つながらないとき）</a>
+    <a href="privacy/">プライバシーポリシー</a>
+    <a href="https://www.youtube.com/@tonariniwa">YouTube（トナリ / コトノハト）</a>
+  </nav>
+  <p>Tailscaleは、Tailscale Inc.の登録商標です。RemoTrackpadは、Tailscale Inc.とは関係ありません。</p>
+  <p>Apple、Appleのロゴ、iPhone、Mac、MacBook、macOSは、米国およびその他の国で登録されたApple Inc.の商標です。App Storeは、Apple Inc.のサービスマークです。iPhoneの商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+  <p>© 2026 TONARITO</p>
+</footer>
+
+<script src="demo.js" defer></script>
+</body>
+</html>

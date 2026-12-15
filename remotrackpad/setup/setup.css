@@ -1,0 +1,43 @@
+/* はじめてのつなぎ方（setup/index.html）だけの見た目。../site.css と ../site-b.css のあとに読む。
+   線も背景の面も使わない。手順は番号つきの縦の一覧、つまずきやすい所は黒い札を頭に付けた文 */
+.guide .band { padding: 3.25rem 0; }
+.guide .intro { padding-top: 2.5rem; }
+.guide h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.4; }
+.guide .lead { max-width: 38em; margin-top: 1.1rem; }
+.guide .band > p, .guide .band > ol, .guide .band > ul.rows { max-width: 44rem; }
+.guide a { font-weight: 700; }
+.guide .top nav a:not(.btn), .guide .brand, .guide footer a { font-weight: inherit; }
+.guide .brand { font-weight: 700; }
+
+/* 目次: 6つの手順を3列×2段に */
+.toc { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--gap); }
+.toc a { display: flex; align-items: center; gap: 0.7em; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc kbd, .step h2 kbd { flex: none; font-weight: 700; }
+
+/* 手順の見出し: 番号のキーを頭に付ける */
+.step h2 { display: flex; align-items: center; gap: 0.6em; max-width: none; }
+.step h2 kbd { font-size: 0.6em; min-width: 2.1em; height: 2.1em; }
+
+/* することの一覧: 丸い番号を自分で出す */
+.do { list-style: none; counter-reset: do; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.85rem; }
+.do li { counter-increment: do; position: relative; padding-left: 2.4rem; color: var(--soft); }
+.do li::before { content: counter(do); position: absolute; left: 0; top: 0.2em; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--key); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.6rem; text-align: center; }
+
+/* つまずきやすい所: 黒い札を頭に付ける */
+.note { margin: 0 0 0.9rem; }
+.note b { display: inline-block; margin-right: 0.7em; padding: 0.1em 0.65em; border-radius: 0.5em; background: var(--key); color: #fff; font-size: 0.75rem; line-height: 1.7; vertical-align: 0.1em; }
+.guide .fine { color: var(--faint); margin-top: 1.25rem; }
+.guide .rows { margin-top: 0.5rem; margin-bottom: 1.25rem; }
+.sub { margin-top: 2.5rem; }
+
+/* 短い題と1〜2行の説明を横に並べる */
+.facts { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--gap); }
+.facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gap-wide); }
+.facts p { margin: 0; font-size: 0.9375rem; line-height: 1.75; max-width: none; }
+
+@media (max-width: 820px) {
+  .guide .band { padding: 2.5rem 0; }
+  .toc, .facts, .facts.two { grid-template-columns: 1fr; gap: 1.25rem; }
+  .toc { gap: 0.75rem; }
+}

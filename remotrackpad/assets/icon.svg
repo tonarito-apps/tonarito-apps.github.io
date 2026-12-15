@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- RemoTrackpad のアイコン（2026-11-08 本人が「A1b」に決めた）。角の丸い枠がトラックパッドの面、3本の棒が3本の指。
+       棒の下が薄れていくのは、指で上へスワイプしている動き。 -->
+  <!-- 1024の正方形で、角は丸めない（iOSが丸める）。ぼかしのフィルタはmacOSの描画で出ないので、白から透明へ薄れる色で表す。
+       描き直したら swift scripts/make-icons.swift ~/apps/mac-remote -->
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="502" x2="0" y2="696">
+      <stop offset="0" stop-color="#F5F5F4" stop-opacity="1"/>
+      <stop offset="1" stop-color="#F5F5F4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#262626"/>
+  <rect x="121.5" y="153.5" width="781" height="717" rx="128" fill="none" stroke="#F5F5F4" stroke-width="25"/>
+  <g fill="url(#fade)">
+    <rect x="300" y="373" width="104" height="323" rx="52"/>
+    <rect x="460" y="337" width="104" height="359" rx="52"/>
+    <rect x="620" y="373" width="104" height="323" rx="52"/>
+  </g>
+</svg>

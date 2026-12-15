@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのつなぎ方（Tailscaleの入れ方から）｜RemoTrackpad</title>
+<meta name="description" content="RemoTrackpadを使いはじめるまでの手順です。Tailscaleを入れるところから、iPhoneにMacの画面が出るまでを順番に説明します。">
+<meta name="theme-color" content="#e8e9ec">
+<link rel="canonical" href="https://tonarito-apps.github.io/remotrackpad/setup/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site-b.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body class="b guide">
+
+<header class="top">
+  <a class="brand" href="../">
+    <img src="../assets/icon.svg" alt="" width="34" height="34">
+    <span>RemoTrackpad</span>
+  </a>
+  <nav aria-label="ページ内">
+    <a href="#tailscale-iphone">Tailscale</a>
+    <a href="#connect">つなぐ</a>
+    <a href="#trouble">つながらないとき</a>
+    <a class="btn small" href="../#download">ダウンロード</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="band intro">
+  <h1>はじめてのつなぎ方</h1>
+  <p class="lead">RemoTrackpadは、iPhoneとMacをTailscaleというアプリでつなぎます。このページでは、Tailscaleを入れるところから、iPhoneにMacの画面が出るまでを順番に説明します。</p>
+  <ol class="toc">
+    <li><a href="#tailscale-iphone"><kbd>1</kbd>iPhoneにTailscaleを入れる</a></li>
+    <li><a href="#tailscale-mac"><kbd>2</kbd>MacにTailscaleを入れる</a></li>
+    <li><a href="#check"><kbd>3</kbd>同じネットワークにいるか確かめる</a></li>
+    <li><a href="#mac-app"><kbd>4</kbd>Mac用のRemoTrackpadを入れる</a></li>
+    <li><a href="#permit"><kbd>5</kbd>Macで2つ許可する</a></li>
+    <li><a href="#connect"><kbd>6</kbd>iPhoneとつなぐ</a></li>
+  </ol>
+</section>
+
+<section class="band" id="about">
+  <h2>Tailscaleとは</h2>
+  <p>自分の端末どうしを、インターネット経由でつなぐアプリです。家のWi-Fiでも外の回線でも、同じようにMacにつながります。</p>
+  <ul class="facts">
+    <li><h3>個人で使う分は無料です</h3><p><a href="https://tailscale.com/pricing">Tailscaleの料金のページ</a>にある「Personal」が、無料のプランです。仕事で使う場合は、料金のページで条件を確かめてください。</p></li>
+    <li><h3>通信は暗号化されます</h3><p>iPhoneとMacのあいだの通信は、端末どうしで暗号化されます。Tailscaleの中継サーバーを通るときも、暗号化されたまま運ばれます。</p></li>
+    <li><h3>専用のパスワードはありません</h3><p>Google・Apple・Microsoft・GitHubなどのアカウントでログインします。</p></li>
+  </ul>
+  <h3 class="sub">用意するもの</h3>
+  <ul class="rows">
+    <li>iPhone（iOS 17以降）</li>
+    <li>Mac（macOS 14以降）</li>
+    <li>Google・Apple・Microsoft・GitHubのどれかのアカウント</li>
+  </ul>
+  <p class="fine">Tailscaleの画面は英語です。ボタンやメニューの名前は、画面に出る英語のまま書いています。</p>
+</section>
+
+<section class="band step" id="tailscale-iphone">
+  <h2><kbd>1</kbd>iPhoneにTailscaleを入れる</h2>
+  <ol class="do">
+    <li>iPhoneの<a href="https://apps.apple.com/jp/app/tailscale/id1470499037">App StoreでTailscale</a>を入れます。</li>
+    <li>Tailscaleを開いて「Get Started」を押します。</li>
+    <li>VPN構成の追加を求められるので、許可します。</li>
+    <li>通知も許可します。ログインし直しが必要になったときに、通知が届きます。</li>
+    <li>「Log in」を押して、アカウントを選んでログインします。</li>
+  </ol>
+  <p class="note"><b>つまずきやすい所</b>ここでどのアカウントを選んだかを覚えておいてください。Macでも同じアカウントを使います。</p>
+</section>
+
+<section class="band step" id="tailscale-mac">
+  <h2><kbd>2</kbd>MacにTailscaleを入れる</h2>
+  <ol class="do">
+    <li>Macの<a href="https://apps.apple.com/jp/app/tailscale/id1475387142">App StoreでTailscale</a>を入れます。</li>
+    <li>Tailscaleを開くと、VPN構成の追加を求められるので、許可します。</li>
+    <li>メニューバーのTailscaleのアイコンを押して<span style="white-space:nowrap">「Log in…」</span>を選びます。ブラウザが開くので、iPhoneと同じアカウントでログインします。</li>
+    <li>メニューバーのTailscaleのアイコンを押して、「Connected」と出ていればつながっています。</li>
+  </ol>
+  <p class="note"><b>つまずきやすい所</b>Tailscaleには、App Store版のほかに、Tailscaleのサイトからダウンロードする版があります。同じMacに両方を入れないでください。このページは、App Store版で説明しています。</p>
+  <p class="note"><b>つまずきやすい所</b>スクリーンタイムでWebサイトを制限しているMacでは、App Store版がうまく動かないことがあります。そのときは、<a href="https://tailscale.com/docs/concepts/macos-variants">Tailscaleの「macOSの3つの版」の説明</a>にある、サイトからダウンロードする版を使います。</p>
+</section>
+
+<section class="band step" id="check">
+  <h2><kbd>3</kbd>同じネットワークにいるか確かめる</h2>
+  <ol class="do">
+    <li>iPhoneのTailscaleを開きます。端末の一覧にMacの名前が出ていれば大丈夫です。</li>
+    <li>Macでは、メニューバーのTailscaleのアイコンを押して「My Devices」を見ます。iPhoneの名前が出ていれば大丈夫です。</li>
+  </ol>
+  <p class="note"><b>つまずきやすい所</b>相手の名前が出ないときは、iPhoneとMacで別のアカウントにログインしていることがあります。別のアカウントだと、相手の端末が表示されません。どちらかでログアウトして、同じアカウントでログインし直してください。ログインに使うサービス（GoogleやAppleなど）も同じにしてください。</p>
+</section>
+
+<section class="band step" id="mac-app">
+  <h2><kbd>4</kbd>Mac用のRemoTrackpadを入れる</h2>
+  <ol class="do">
+    <li><a href="https://github.com/tonarito-apps/RemoTrackpad/releases/latest">GitHubのRemoTrackpadの配布ページ</a>から、Mac用のzipをダウンロードします。</li>
+    <li>zipを開いて、RemoTrackpadを「アプリケーション」フォルダに入れます。</li>
+    <li>RemoTrackpadを起動します。画面のいちばん上の右側（メニューバー）に、RemoTrackpadのアイコンが出ます。</li>
+  </ol>
+  <p class="fine">次からは、Macにログインしたときに自動で起動します。メニューの「ログイン時に起動」で切り替えられます。</p>
+</section>
+
+<section class="band step" id="permit">
+  <h2><kbd>5</kbd>Macで2つ許可する</h2>
+  <p>初めて起動すると、Macが許可を求めます。「システム設定 &gt; プライバシーとセキュリティ」で、次の2つの項目で、RemoTrackpadをオンにします。</p>
+  <ul class="rows">
+    <li>画面とシステムオーディオの録音（Macの画面をiPhoneに映すため）</li>
+    <li>アクセシビリティ（iPhoneからMacを操作するため）</li>
+  </ul>
+  <p>許可できたかは、メニューバーのRemoTrackpadのアイコンを押すと確認できます。「画面収録: 許可済み」「操作（アクセシビリティ）: 許可済み」と出ていれば大丈夫です。「未許可」と出ている行を押すと、その設定が開きます。</p>
+  <p class="note"><b>つまずきやすい所</b>許可したのにMacの画面が映らないときは、メニューの「RemoTrackpad を終了」で一度終了して、もう一度開いてください。</p>
+</section>
+
+<section class="band step" id="connect">
+  <h2><kbd>6</kbd>iPhoneとつなぐ</h2>
+  <ol class="do">
+    <li>iPhoneに<a href="https://apps.apple.com/jp/app/remotrackpad/id6833307389">App StoreのRemoTrackpad</a>を入れます。</li>
+    <li>Macのメニューバーにある RemoTrackpadのアイコンを押して、「iPhoneとつなぐ（QRコードを表示）…」を選びます。</li>
+    <li>iPhoneのRemoTrackpadで「QRコードを読み取る」を押して、Macに出たQRコードを読み取ります。</li>
+    <li>iPhoneにMacの画面が出たら、つながっています。</li>
+  </ol>
+  <p class="fine">iPhoneのRemoTrackpadをはじめて開くと、この手順をアプリの中でも順番に案内します。</p>
+  <ul class="rows">
+    <li>QRコードには合言葉が入っています。人に見せないでください。QRコードのウインドウは2分で閉じます</li>
+    <li>カメラで読み取れないときは、QRコードのウインドウの「かわりにURLをコピー」を押して、iPhoneのRemoTrackpadに貼り付けます</li>
+    <li>つなぐときに、iPhoneが「ローカルネットワーク」の使用の許可を求めることがあります。そのときは許可してください</li>
+  </ul>
+</section>
+
+<section class="band" id="trouble">
+  <h2>つながらないとき</h2>
+  <ul class="facts two">
+    <li><h3>Tailscaleがオフになっている</h3><p>iPhoneとMacの両方でTailscaleを開いて、「Connected」になっているかを見ます。Macのメニューに「Tailscaleのアドレスが見つかりません」と出ているときは、MacのTailscaleがオフです。</p></li>
+    <li><h3>別のアカウントでログインしている</h3><p>iPhoneとMacのTailscaleで、相手の名前が出ているかを見ます。出ていなければ、<a href="#check">3の手順</a>で同じアカウントにそろえます。</p></li>
+    <li><h3>iPhoneでほかのVPNを使っている</h3><p>iPhoneは、同時に動かせるVPNが1つだけです。ほかのVPNのアプリをオンにすると、Tailscaleは使えなくなります。</p></li>
+    <li><h3>Macがスリープしている</h3><p>Mac本体がスリープしていると、つながりません。MacでRemoTrackpadが起動しているかは、メニューバーのアイコンで確認できます。</p></li>
+    <li><h3>しばらく使っていなかった</h3><p>Tailscaleのログインには期限があります（初期設定では180日）。期限が切れるとつながらなくなるので、Tailscaleを開いてログインし直します。</p></li>
+    <li><h3>それでもつながらない</h3><p><a href="../support/">サポートのページ</a>から問い合わせてください。</p></li>
+  </ul>
+  <p class="fine">Tailscaleの手順は、2026年12月15日に、Tailscaleの公式の説明とMac用のTailscale 1.106.4で確かめました。Tailscaleの画面は、今後変わることがあります。</p>
+</section>
+
+</main>
+
+<footer>
+  <nav aria-label="サポート">
+    <a href="../">RemoTrackpadのページへ戻る</a>
+    <a href="../support/">サポート（問い合わせ・つながらないとき）</a>
+    <a href="../privacy/">プライバシーポリシー</a>
+  </nav>
+  <p>Tailscaleは、Tailscale Inc.の登録商標です。RemoTrackpadは、Tailscale Inc.とは関係ありません。</p>
+  <p>Apple、Appleのロゴ、iPhone、Mac、macOSは、米国およびその他の国で登録されたApple Inc.の商標です。App Storeは、Apple Inc.のサービスマークです。iPhoneの商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+  <p>© 2026 TONARITO</p>
+</footer>
+
+</body>
+</html>

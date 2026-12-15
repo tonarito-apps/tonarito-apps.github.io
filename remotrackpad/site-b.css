@@ -1,0 +1,120 @@
+/* B案（index-b.html）だけの上書き。元の site.css のあとに読む。
+   組み方の決まり:
+   ・最初の画面は元のまま（左に文・右に動く見本。見本が縦長なので、真ん中に積むと間のびする＝12/15 本人）
+   ・最後のダウンロードは、アイコン・見出し・ボタンを真ん中に縦に積む
+   ・各段は「見出しと短い文 → 幅いっぱいの絵 → 幅いっぱいに並べた短い項目」の順に上から下へ流す（左右に分けない）
+   ・線も背景の面も使わない。区切りはあきだけ */
+.b { --band: 6.5rem; }
+.b h2 { font-size: clamp(1.625rem, 2.8vw, 2.25rem); line-height: 1.4; margin-bottom: 0.6em; max-width: 20em; }
+.b h3 { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 0.3em; }
+.b .band { padding: var(--band) 0; }
+.b .band > p, .b .split > div > p { font-size: 1.0625rem; }
+
+/* ダウンロードの段のアイコン */
+.b .hero-icon { border-radius: 23%; margin-bottom: 1.5rem; box-shadow: 0 1.2rem 2rem -1rem rgba(20, 24, 34, 0.45); }
+
+/* 左右に分けていた段を、上から下へ流す。文の列（最初のdiv）の中身を段の子として扱い、絵を文と項目のあいだに置く */
+.b #gestures .split, .b #keyboard .split, .b #full .split { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.b #gestures .split > div:first-child, .b #keyboard .split > div:first-child, .b #full .split > div:first-child { display: contents; }
+.b #keyboard .keyboards, .b #full figure { order: 1; }
+.b #keyboard .rows, .b #full .rows { order: 2; }
+
+/* ジェスチャー: 9つを3列に。アプリの設定の一覧と同じように、左にアイコン、右に動きと起きること。
+   アイコンは自分で描いた線の絵（指先の点と、動きの矢印）。アプリの中の絵（AppleのSF Symbols）は使っていない */
+.b #gestures p { margin-bottom: 0.5em; max-width: 40em; }
+.gest { order: 2; list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--gap); }
+.gest li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; }
+.gest .tile { width: 3rem; height: 3rem; margin: 0; }
+.gest h3 { margin: 0; }
+.gest p { margin: 0.1em 0 0; font-size: 0.9375rem; line-height: 1.7; max-width: none; }
+
+/* キーボード: 2つの配列を横に並べ、その下に4つの項目を2列で */
+.b #keyboard .keyboards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.25rem; }
+.b #keyboard .rows, .b #full .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem var(--gap-wide); margin-top: 2.25rem; }
+
+/* 全画面: 横向きの画面を大きく真ん中に */
+.b #full figure { margin: 2.5rem auto 0; width: min(100%, 54rem); }
+
+/* 使い方に合わせて選べます: 絵を上、題と説明を下に置く4列 */
+.feat { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.feat .pa { aspect-ratio: 1 / 0.74; margin-bottom: 1.1rem; box-shadow: 0 1.4rem 2.2rem -1.5rem rgba(20, 24, 34, 0.45); }
+.feat .pa .cap { display: none; }
+.feat p { margin: 0; font-size: 0.9375rem; line-height: 1.75; }
+
+/* 安全の段: 3つを3列に（ジェスチャーの段と同じ、左にアイコン・右に文）。「同時につなげるのは1台だけ」は作りの都合なので、下の「できないこと」へ移した */
+.b .points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--gap); }
+.b .points li { gap: 1rem; align-items: start; }
+.b .points h3 { margin-top: 0.15em; }
+
+/* ダウンロード: 真ん中に積み、その下に「用意するもの」「できないこと」を2列で */
+.b .download .split { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.b .download .split > div:first-child { display: grid; justify-items: center; text-align: center; }
+.b .download h2 { max-width: none; }
+.b .download .actions { justify-content: center; margin: 0.5rem 0 1.5rem; }
+.b .download .split > div:first-child p { margin-bottom: 0.6em; max-width: 34em; }
+.b .need { width: 100%; margin-top: 4rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-wide); }
+.b .need > div + div { margin-top: 0; }
+.b details { margin-top: 3rem; }
+
+@media (max-width: 820px) {
+  .b { --band: 4rem; }
+  .gest { grid-template-columns: 1fr; gap: 1.4rem; }
+  .b .points { grid-template-columns: 1fr; gap: 1.5rem; }
+  .b #keyboard .keyboards, .b #keyboard .rows, .b #full .rows, .b .need { grid-template-columns: 1fr; }
+  .b .need { gap: 1.75rem; margin-top: 3rem; }
+  .feat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+}
+
+/* よくある質問: 開閉する行を縦に並べる。線と面は付けず、行の間の余白で分ける */
+.b .faq { max-width: 46rem; margin-top: 2.25rem; }
+.b .faq details { margin-top: 0; padding: 0.9rem 0; }
+.b .faq summary { font-size: 1.125rem; font-weight: 700; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.b .faq summary::-webkit-details-marker { display: none; }
+.b .faq summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-0.15rem) rotate(45deg); transition: transform 0.2s; }
+.b .faq details[open] summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+.b .faq details p { margin: 0.8rem 0 0; color: var(--soft); }
+.b .faq details ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+.b .faq details li { margin-top: 0.35rem; color: var(--soft); }
+
+/* 操作の一覧のアイコンの動き（2026-12-15 本人「それぞれのアイコンにアニメーションつけてみてほしい」）。
+   3.6秒でひと回り。上の項目から0.3秒ずつ遅らせる。動きを減らす設定のときは止める */
+.gest li:nth-child(2) { --d: 0.3s; } .gest li:nth-child(3) { --d: 0.6s; } .gest li:nth-child(4) { --d: 0.9s; }
+.gest li:nth-child(5) { --d: 1.2s; } .gest li:nth-child(6) { --d: 1.5s; } .gest li:nth-child(7) { --d: 1.8s; }
+.gest li:nth-child(8) { --d: 2.1s; } .gest li:nth-child(9) { --d: 2.4s; }
+.gest svg [class^="ga-"] { animation-duration: 3.6s; animation-timing-function: ease-in-out; animation-delay: var(--d, 0s); animation-iteration-count: infinite; transform-box: fill-box; transform-origin: center; }
+.gest .ga-swipe { animation-name: ga-swipe; }
+.gest .ga-sway.ga-v { animation-name: ga-sway-v; }
+.gest .ga-sway.ga-h { animation-name: ga-sway-h; }
+.gest .ga-press { animation-name: ga-press; }
+.gest .ga-ring { animation-name: ga-ring; }
+.gest .ga-ring.ga-soft { animation-name: ga-ring-soft; }
+.gest .ga-trace { animation-name: ga-trace; }
+.gest .ga-draw { stroke-dasharray: 1 2; animation-name: ga-draw; }
+@keyframes ga-swipe {
+  0% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)); }
+  10% { opacity: 1; transform: translate(var(--fx, 0px), var(--fy, 0px)); }
+  45%, 78% { opacity: 1; transform: translate(var(--tx, 0px), var(--ty, 0px)); }
+  90% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, 0px)); }
+  100% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)); }
+}
+@keyframes ga-sway-v { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+@keyframes ga-sway-h { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@keyframes ga-press { 0%, 24%, 100% { transform: none; } 10% { transform: scale(0.7); } }
+@keyframes ga-ring { 0% { opacity: 1; transform: none; } 8% { opacity: 0; transform: none; } 10% { opacity: 0; transform: scale(0.45); } 34%, 100% { opacity: 1; transform: none; } }
+@keyframes ga-ring-soft { 0% { opacity: 0.45; transform: none; } 8% { opacity: 0; transform: none; } 16% { opacity: 0; transform: scale(0.55); } 46%, 100% { opacity: 0.45; transform: none; } }
+@keyframes ga-trace {
+  0% { opacity: 0; transform: translate(-18px, 17px); }
+  8% { opacity: 1; transform: translate(-18px, 17px); }
+  28% { opacity: 1; transform: translate(-10px, 6.5px); }
+  50%, 80% { opacity: 1; transform: none; }
+  90% { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: translate(-18px, 17px); }
+}
+@keyframes ga-draw {
+  0%, 8% { opacity: 0; stroke-dashoffset: 1; }
+  10% { opacity: 1; stroke-dashoffset: 1; }
+  50%, 80% { opacity: 1; stroke-dashoffset: 0; }
+  90% { opacity: 0; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .gest svg [class^="ga-"] { animation: none !important; } }

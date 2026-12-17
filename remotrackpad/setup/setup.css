@@ -56,6 +56,9 @@
 .toc a:hover { color: var(--ink); }
 .toc a.plain { padding-left: 2.2em; }
 .toc a span { white-space: nowrap; }
+/* サポートとプライバシーポリシーの目次: 番号なしで、見出しをそのまま並べる */
+.toc.flat a { padding-left: 0; }
+.walk .rows b { color: var(--ink); }
 .toc kbd { flex: none; min-width: 1.7em; height: 1.7em; font-size: 0.8125rem; font-weight: 700; }
 
 /* 手順の見出し: 番号のキーを左にはみ出して置く */

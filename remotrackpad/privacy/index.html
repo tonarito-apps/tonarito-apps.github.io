@@ -27,7 +27,7 @@
   </nav>
 </header>
 
-<main>
+<main class="walk">
 
 <section class="band intro">
   <h1>プライバシーポリシー</h1>
@@ -35,12 +35,24 @@
   <p class="fine">最終更新日: 2026年12月15日</p>
 </section>
 
-<section class="band">
+<nav class="toc flat" aria-label="このページの内容">
+  <a href="#collect">集める情報</a>
+  <a href="#data">アプリが扱う情報</a>
+  <a href="#network">通信について</a>
+  <a href="#site">このサイトについて</a>
+  <a href="#delete">情報を消すには</a>
+  <a href="#contact">問い合わせ</a>
+  <a href="#changes">変更</a>
+</nav>
+
+<div class="flow">
+
+<section class="band" id="collect">
   <h2>集める情報</h2>
   <p>RemoTrackpadは、利用者の個人情報を集めません。開発者のサーバーに情報を送ることもありません。広告や、利用状況を分析する仕組みも入っていません。</p>
 </section>
 
-<section class="band">
+<section class="band" id="data">
   <h2>アプリが扱う情報</h2>
   <ul class="rows">
     <li><b>Macの画面と音</b>: Mac用のアプリが取り込み、合言葉でつないだ利用者のiPhoneにだけ送ります。保存はしません</li>
@@ -52,31 +64,33 @@
   </ul>
 </section>
 
-<section class="band">
+<section class="band" id="network">
   <h2>通信について</h2>
   <p>iPhoneとMacは、利用者自身のTailscaleのネットワークを通して、直接つながります。通信はTailscaleが暗号化します。直接つながらないときは、Tailscaleの中継サーバーを通ることがありますが、中身は暗号化されたままです。Tailscaleが扱う情報は、<a href="https://tailscale.com/privacy-policy">Tailscale Inc.のプライバシーポリシー</a>をご覧ください。</p>
   <p>Mac用のアプリは、新しいバージョンがあるかを確かめるために、1日に1回、GitHub（GitHub, Inc.）にある更新の情報を確認します。アップデートするときは、新しいバージョンもGitHubからダウンロードします。このとき、IPアドレスと、アプリの名前とバージョンなど通信に必要な情報がGitHubに伝わります。個人を特定する情報や、Macの中のデータは送りません。GitHubが扱う情報は、<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub, Inc.のプライバシーステートメント</a>をご覧ください。</p>
 </section>
 
-<section class="band">
+<section class="band" id="site">
   <h2>このサイトについて</h2>
   <p>このサイトは、GitHub Pages（GitHub, Inc.）で公開しています。ページを開くと、セキュリティのために、IPアドレスがGitHubに記録されます。このサイトでは、Cookieやアクセス解析は使っていません。</p>
 </section>
 
-<section class="band">
+<section class="band" id="delete">
   <h2>情報を消すには</h2>
   <p>アプリを削除すると、そのアプリが端末の中に保存した設定は消えます。合言葉はiPhoneのキーチェーンに保存しているため、アプリを削除しても端末の中に残ることがあります。残った合言葉は、ほかのアプリからは読めません。Mac用のアプリのメニューで「接続用の合言葉を作り直す…」を選ぶと、それまでの合言葉は使えなくなります。</p>
 </section>
 
-<section class="band">
+<section class="band" id="contact">
   <h2>問い合わせ</h2>
   <p><a href="mailto:support@cotohato.com">support@cotohato.com</a></p>
 </section>
 
-<section class="band">
+<section class="band" id="changes">
   <h2>変更</h2>
   <p>このポリシーを変えるときは、このページでお知らせします。</p>
 </section>
+
+</div>
 
 </main>
 

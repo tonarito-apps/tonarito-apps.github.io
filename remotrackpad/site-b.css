@@ -301,3 +301,9 @@
   .b #more .feat > li:nth-child(3) .pa { grid-row: 1 / 3; margin-bottom: 0; }
   .b #more .feat > li:nth-child(3) h3 { align-self: end; }
 }
+
+/* 2026-12-17 大きい見出しを太く（本人「見出しはもっと太いフォントのほうがいいかも　Apple的なニュアンスで」）。
+   日本語はヒラギノのいちばん太い字（MacはW8。iPhoneは入っている中でいちばん太い字）になる */
+.b h1, .b h2 { font-weight: 800; letter-spacing: 0; }
+/* 2026-12-17 右のiPhoneは傾けず、まっすぐ正面向きに（本人「若干傾いてみえるから水平？にしてほしい」。前は手前に14°倒していた） */
+.b .hero .demo { --lean: 0deg; }

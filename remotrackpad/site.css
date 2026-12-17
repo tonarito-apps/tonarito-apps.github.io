@@ -29,6 +29,9 @@ p { margin: 0 0 1em; color: var(--soft); max-width: 36em; }
 /* 本文は文節の切れ目で折り、最後の行に1〜2文字だけ残らないようにする */
 p, li, dd, dt, figcaption, .videos span { word-break: auto-phrase; text-wrap: pretty; }
 h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: 0.005em; word-break: auto-phrase; text-wrap: balance; }
+/* 公開用に写すときに、文節の区切り（<wbr>）を入れている（scripts/phrase-wrap.py。<html data-phr> が付く）。
+   iPhoneのSafariは auto-phrase が働かず、単語の途中で折れていたので、区切りでだけ折る。長い文節は overflow-wrap で折る */
+html[data-phr] :is(p, li, dd, dt, figcaption, h1, h2, h3, summary, .videos span) { word-break: keep-all; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); line-height: 1.45; }
 h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.5; margin-bottom: 0.8em; max-width: 17em; }
 h2.wide { max-width: 24em; }

@@ -1,5 +1,10 @@
-/* はじめてのつなぎ方（setup/index.html）だけの見た目。../site.css と ../site-b.css のあとに読む。
-   線も背景の面も使わない。手順は番号つきの縦の一覧、つまずきやすい所は黒い札を頭に付けた文 */
+/* はじめてのつなぎ方（setup/index.html）と、サポート・プライバシーポリシーの見た目。../site.css と ../site-b.css のあとに読む。
+   線も背景の面も使わない。区切りはあきだけ。
+   つなぎ方のページ（main.walk）の組み方（2026-12-17 本人「デザインぐちゃぐちゃすぎる」で組み直した）:
+   ・左に手順の目次を固定し、右に本文を1列で流す。本文の文・一覧・補足は、どれも同じ左端と同じ幅にそろえる
+   ・手順の番号（黒いキー）は本文の左にはみ出して置く。見出しと文の左端はそろったままになる
+   ・手順の中の「すること」は、丸を付けない太字の数字。黒いキーは手順の番号だけに使う
+   ・つまずきやすい所は、札を1行目に置き、文はその下に置く */
 .guide .band { padding: 3.25rem 0; }
 .guide .intro { padding-top: 2.5rem; }
 .guide h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.4; }
@@ -9,35 +14,87 @@
 .guide .top nav a:not(.btn), .guide .brand, .guide footer a { font-weight: inherit; }
 .guide .brand { font-weight: 700; }
 
-/* 目次: 6つの手順を3列×2段に */
-.toc { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--gap); }
-.toc a { display: flex; align-items: center; gap: 0.7em; text-decoration: none; }
-.toc a:hover { text-decoration: underline; }
-.toc kbd, .step h2 kbd { flex: none; font-weight: 700; }
+/* することの一覧: 太字の数字を頭に付ける */
+.do { list-style: none; counter-reset: do; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.7rem; }
+.do li { counter-increment: do; position: relative; padding-left: 1.9rem; color: var(--soft); }
+.do li::before { content: counter(do); position: absolute; left: 0; top: 0; width: 1.2rem; text-align: center; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* 手順の見出し: 番号のキーを頭に付ける */
-.step h2 { display: flex; align-items: center; gap: 0.6em; max-width: none; }
-.step h2 kbd { font-size: 0.6em; min-width: 2.1em; height: 2.1em; }
-
-/* することの一覧: 丸い番号を自分で出す */
-.do { list-style: none; counter-reset: do; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.85rem; }
-.do li { counter-increment: do; position: relative; padding-left: 2.4rem; color: var(--soft); }
-.do li::before { content: counter(do); position: absolute; left: 0; top: 0.2em; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--key); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.6rem; text-align: center; }
-
-/* つまずきやすい所: 黒い札を頭に付ける */
-.note { margin: 0 0 0.9rem; }
-.note b { display: inline-block; margin-right: 0.7em; padding: 0.1em 0.65em; border-radius: 0.5em; background: var(--key); color: #fff; font-size: 0.75rem; line-height: 1.7; vertical-align: 0.1em; }
 .guide .fine { color: var(--faint); margin-top: 1.25rem; }
 .guide .rows { margin-top: 0.5rem; margin-bottom: 1.25rem; }
 .sub { margin-top: 2.5rem; }
 
-/* 短い題と1〜2行の説明を横に並べる */
-.facts { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--gap); }
-.facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gap-wide); }
-.facts p { margin: 0; font-size: 0.9375rem; line-height: 1.75; max-width: none; }
-
 @media (max-width: 820px) {
   .guide .band { padding: 2.5rem 0; }
-  .toc, .facts, .facts.two { grid-template-columns: 1fr; gap: 1.25rem; }
-  .toc { gap: 0.75rem; }
+}
+
+/* ここから下は、つなぎ方のページだけ */
+.walk { width: min(100% - 3rem, var(--measure) - 3rem); margin: 0 auto; display: grid; grid-template-columns: 17rem minmax(0, 40rem); column-gap: 5.5rem; align-items: start; }
+.walk .band { width: auto; margin: 0; padding: 0 0 4.5rem; scroll-margin-top: 2rem; }
+.walk .intro { grid-column: 2; padding: 2.5rem 0 4rem; }
+.walk .intro h1 { font-size: clamp(2rem, 3.4vw, 2.5rem); }
+.walk .flow { grid-column: 2; }
+.walk .band > p, .walk .band > ol, .walk .band > ul.rows, .walk .lead { max-width: none; }
+.walk .band > p { font-size: inherit; }
+.walk h2 { font-size: 1.625rem; line-height: 1.45; margin-bottom: 1.1rem; max-width: none; }
+.walk h3 { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 0.25em; }
+.walk .band > h2 + p { margin-top: 0; }
+
+/* 目次: 左の列に固定する */
+.toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 2rem; padding-top: 3.1rem; font-size: 0.9375rem; line-height: 1.6; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; align-items: baseline; gap: 0.75em; padding: 0.42rem 0; text-decoration: none; font-weight: 400; color: var(--soft); }
+.toc a:hover { color: var(--ink); }
+.toc a.plain { padding-left: 2.2em; }
+.toc a span { white-space: nowrap; }
+.toc kbd { flex: none; min-width: 1.7em; height: 1.7em; font-size: 0.8125rem; font-weight: 700; }
+
+/* 手順の見出し: 番号のキーを左にはみ出して置く */
+.step h2 { position: relative; }
+.step h2 kbd { position: absolute; left: -3.4rem; top: 0.12rem; min-width: 2.2rem; height: 2.2rem; font-size: 1rem; font-weight: 700; }
+
+/* つまずきやすい所: 札を1行目に、文をその下に */
+.note { margin: 1.5rem 0 0; }
+.note b { display: block; width: fit-content; margin: 0 0 0.45rem; padding: 0.1em 0.65em; border-radius: 0.5em; background: var(--key); color: #fff; font-size: 0.75rem; line-height: 1.7; }
+.note p { margin: 0; max-width: none; }
+.walk .do, .walk .rows { margin-bottom: 0; }
+.walk .do + p, .walk .rows + p, .walk .band > p + .rows { margin-top: 1.25rem; }
+.walk .band > p + p { margin-top: 0; }
+.walk .band > p:last-child, .walk .band > .fine:last-child { margin-bottom: 0; }
+.walk .rows li { padding: 0.3rem 0 0.3rem 1.15em; }
+.walk .rows li::before { top: 1.1em; }
+.walk .sub { margin-top: 2.5rem; }
+
+/* 画像（noteの記事で使ったスクショ・図・写真）。本文と同じ左端に置く。
+   縦長のもの・小さいものは幅を抑える。地の色の余白を切ってあるので、枠も影も付けない */
+.shot { margin: 1.75rem 0 0; }
+.shot img { width: 100%; }
+.shot.round img { border-radius: 0.9rem; }
+.shot.mid { max-width: 30rem; }
+.shot.narrow { max-width: 23rem; }
+.shot.phone { max-width: 15rem; }
+.shot figcaption { margin-top: 0.6rem; max-width: 40rem; }
+.shot + .shot { margin-top: 2rem; }
+.walk .shot + p, .walk .shot + .rows { margin-top: 1.5rem; }
+.walk .shot + .sub { margin-top: 2.5rem; }
+
+/* 短い題と説明の組を、縦に並べる */
+.facts { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.facts p { margin: 0; max-width: none; }
+
+@media (max-width: 1040px) {
+  /* 狭い画面: 目次をはじめの文の下に置き、1列にする。番号のキーは見出しの頭に並べる */
+  .walk { grid-template-columns: minmax(0, 40rem); column-gap: 0; }
+  .walk .intro, .walk .flow, .toc { grid-column: 1; }
+  .walk .intro { padding-bottom: 1.75rem; }
+  .toc { grid-row: auto; position: static; padding: 0 0 3.5rem; font-size: 1rem; }
+  .toc a { color: var(--ink); }
+  .toc a span { white-space: normal; }
+  .step h2 { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .step h2 kbd { position: static; flex: none; margin-top: 0.12rem; }
+}
+@media (max-width: 820px) {
+  .walk .band { padding-bottom: 3.5rem; }
+  .walk .intro { padding: 1.5rem 0 1.5rem; }
+  .walk h2 { font-size: 1.4375rem; }
+  .step h2 kbd { min-width: 2rem; height: 2rem; font-size: 0.9375rem; }
 }

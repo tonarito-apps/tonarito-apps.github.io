@@ -44,8 +44,8 @@
 
 <section class="hero">
   <div class="hero-text">
-    <h1>iPhoneがMacのトラックパッドとキーボードになります</h1>
-    <p class="lead">iPhoneの上半分にMacの画面、下半分にキーボードとトラックパッドが出ます。ソファでも外出先でも、手元のiPhoneからMacを操作できます。</p>
+    <h1><span>iPhoneを</span><span>小さなMacBookに</span></h1>
+    <p class="lead">iPhoneの上半分にMacの画面、下半分にMacBookと同じ並びのキーボードとトラックパッドを表示します。<span class="nb">iPhone Duoなら、</span>ノートパソコンのように折って使えます。</p>
     <div class="actions">
       <a class="btn with-icon" href="https://github.com/tonarito-apps/RemoTrackpad/releases/download/v1.2.4/RemoTrackpad-1.2.4.dmg"><img src="assets/icon.svg" width="28" height="28" alt="">Mac用をダウンロード</a>
       <a class="badge" href="https://apps.apple.com/jp/app/remotrackpad/id6833307389"><img src="assets/app-store-badge-ja.svg" width="136" height="50" alt="App Storeからダウンロード（iPhone用）"></a>
@@ -54,7 +54,12 @@
   </div>
 
   <div class="demo-wrap">
-    <div class="device phone demo" id="demo"><div class="screen">
+    <div class="fold" role="img" aria-label="ノートパソコンのように折ったiPhone Duo。上半分にMacの画面、下半分にキーボードとトラックパッド">
+      <div class="half up"><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><img src="assets/screen-duo.webp" width="1200" height="1706" alt=""></div>
+      <div class="half down"><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><img src="assets/screen-duo.webp" width="1200" height="1706" alt=""></div>
+    </div>
+    <p class="hint fold-cap">iPhone Duoを折って置いたところ</p>
+    <div class="device phone demo" id="demo"><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><span class="slab"></span><div class="screen">
       <img src="assets/screen-main.webp" width="900" height="1957" alt="">
       <div class="mac" aria-hidden="true">
         <div class="win practice">
@@ -140,16 +145,37 @@
     <div>
       <h2>Macの画面を全画面で使えます</h2>
       <p>キーボードとトラックパッドを隠すと、iPhoneいっぱいにMacの画面が映ります。画面をそのままなぞって操作できます。</p>
-      <ul class="rows">
-        <li>画面の角に<span class="keys"><kbd>⌘</kbd><kbd>space</kbd><kbd>tab</kbd><kbd>return</kbd><kbd>delete</kbd><kbd>esc</kbd></span>と矢印のキーを表示できます</li>
-        <li>表示するキーは選べて、並べ替えもできます</li>
-        <li>ボタンの大きさは、最小から特大までの5段階です</li>
-        <li>iPhoneのキーボードも、角のボタンから出せます</li>
+      <ul class="feat five">
+        <li>
+          <div class="pa fk-corner"><span class="scr"><i></i><i></i><i></i><i></i></span></div>
+          <h3>画面の角に並ぶキー</h3>
+          <p>画面の角に、⌘・space・tab・return・delete・escなどを表示できます</p>
+        </li>
+        <li>
+          <div class="pa fk-sort"><span class="row"><i>⌘</i><i>␣</i><i>tab</i><i>esc</i></span></div>
+          <h3>キーを選ぶ・並べ替える</h3>
+          <p>表示するキーは選べて、並べ替えもできます</p>
+        </li>
+        <li>
+          <div class="pa fk-cmd"><span class="chips"><i><b>C</b>コピー</i><i><b>V</b>ペースト</i><i><b>Z</b>取り消す</i><i><b>X</b>カット</i></span><span class="keys"><i>⌘</i><i></i><i></i><i></i></span></div>
+          <h3>⌘のショートカット</h3>
+          <p>⌘を長押しすると、コピーやペーストなど、24個から選んだショートカットを表示できます。無料は7つまで、買い切りで14個まで並べられます</p>
+        </li>
+        <li>
+          <div class="pa fk-size"><span class="row"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>ボタンの大きさ</h3>
+          <p>最小から特大までの5段階です</p>
+        </li>
+        <li>
+          <div class="pa fk-ime"><b>あA</b><span class="kb"><i></i><i></i><i></i></span></div>
+          <h3>iPhoneのキーボード</h3>
+          <p>画面の角のボタンから表示できます</p>
+        </li>
       </ul>
     </div>
     <figure>
       <div class="device phone-wide"><img src="assets/screen-full.webp" width="1400" height="644" loading="lazy" alt="横向きで全画面にしたRemoTrackpad。Macの画面がiPhoneいっぱいに映り、左下の角にキーのボタンが並んでいる"></div>
-      <figcaption>横向きで全画面にしたところ。左下の角にキーが並びます。キーは長押しして動かすと、4つの角のどこにでも移動できます</figcaption>
+      <figcaption>横向きで全画面にしたところ。左下の角にキーが並びます。設定やキーボードのボタンを長押しして動かすと、キーの並びを4つの角のどこにでも移動できます</figcaption>
     </figure>
   </div>
 </section>
@@ -174,27 +200,7 @@
 </section>
 
 <section class="band" id="more">
-  <div class="split flip">
-    <div>
-      <h2>ほかにもできること</h2>
-      <ul class="more">
-        <li><h3>画面を拡大</h3><p>Macの画面を2本指で広げると拡大できます。細かい文字を読むときに使えます。</p></li>
-        <li><h3>Macの音</h3><p>Macの音をiPhoneで聞けます。</p></li>
-        <li><h3>解像度と画質</h3><p>解像度とビットレートを設定で選べます。文字がぼやけるときは、解像度を上げてください。</p></li>
-        <li><h3>キーの振動</h3><p>キーを押したときの振動の強さを選べます。</p></li>
-        <li><h3>アプリの中からアップデート</h3><p>Mac用は、アプリの中からアップデートできます。iPhone用のアプリにもお知らせが出ます。</p></li>
-        <li><h3>見本で試す</h3><p>Macがなくても、最初の画面の「見本で試す」で操作を試せます。</p></li>
-      </ul>
-    </div>
-    <figure>
-      <div class="device phone still"><img src="assets/screen-settings.webp" width="900" height="1957" loading="lazy" alt="RemoTrackpadの設定の画面。解像度、ビットレート、全画面のボタンの位置などを選べる"></div>
-      <figcaption>設定の画面。解像度や全画面のボタンをここで選びます</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="band" id="tune">
-  <h2>使い方に合わせて選べます</h2>
+  <h2>ほかにもできること</h2>
   <ul class="feat">
     <li>
       <div class="pa res"><span class="word">Aa</span><span class="num"><b>1920</b><b>3840</b></span><span class="cap">解像度</span></div>
@@ -211,11 +217,14 @@
       <h3>ARグラス・外部ディスプレイ</h3>
       <p>つなぐと、Macの画面だけを映すこともできます</p>
     </li>
-    <li>
-      <div class="pa more-keys"><span class="row"><i>⌘</i><i>␣</i><i>tab</i><i>⏎</i><i>⌫</i><i>esc</i></span><span class="cap">全画面の角のキー</span></div>
-      <h3>全画面の角のキー</h3>
-      <p>よく使うキーを選んで並べられます</p>
-    </li>
+  </ul>
+  <ul class="more">
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ma-zoom"><circle cx="21" cy="21" r="9.5"/><path d="M28 28l8.5 8.5"/><path d="M21 17v8M17 21h8"/></g></svg></span><div><h3>画面を拡大</h3><p>Macの画面を2本指で広げると拡大できます。細かい文字を読むときに使えます。</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20h6l8-6.5v21L15 28H9z"/><path class="ma-wave1" d="M29 19a7 7 0 0 1 0 10"/><path class="ma-wave2" d="M33.5 14.5a13.5 13.5 0 0 1 0 19"/></svg></span><div><h3>Macの音</h3><p>Macの音をiPhoneで聞けます。</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h28M10 30h28"/><circle class="ma-slide-r" cx="17" cy="18" r="3.8" fill="#fff" stroke="none"/><circle class="ma-slide-l" cx="31" cy="30" r="3.8" fill="#fff" stroke="none"/></svg></span><div><h3>画質（ビットレート）</h3><p>ビットレートを設定で選べます。文字がぼやけるときは、解像度を上げてください。</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect class="ma-shake" x="15" y="15" width="18" height="18" rx="4.5"/><path class="ma-buzz" d="M9.5 19v10M38.5 19v10"/><path class="ma-buzz" d="M5 22v4M43 22v4" opacity="0.5"/></svg></span><div><h3>キーの振動</h3><p>キーを押したときの振動の強さを選べます。</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="ma-drop" d="M24 9v19M17 21.5l7 7 7-7"/><path d="M11 33v4.5h26V33"/></svg></span><div><h3>アプリの中からアップデート</h3><p>Mac用は、アプリの中からアップデートできます。iPhone用のアプリにもお知らせが出ます。</p></div></li>
+    <li><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle class="ma-click" cx="18" cy="14" r="6"/><path class="ma-move" d="M18 14v18l5-4.5 3.2 7 2.8-1.3-3.2-6.9H32z" fill="#fff" stroke="none"/></svg></span><div><h3>見本で試す</h3><p>Macがなくても、最初の画面の<span class="nb">「見本で試す」で</span>操作を試せます。</p></div></li>
   </ul>
 </section>
 
@@ -240,9 +249,8 @@
 <section class="band" id="videos">
   <div class="videos">
     <div>
-      <a class="yt-mark" href="https://www.youtube.com/@tonariniwa"><img src="assets/youtube-icon.png" width="217" height="186" loading="lazy" alt="YouTubeのチャンネル（トナリ / コトノハト）を開く"></a>
       <h2>YouTubeでくわしく紹介しています</h2>
-      <p>作者のトナリが自分のチャンネル（トナリ / コトノハト）で公開している動画です。</p>
+      <p>開発者のトナリが、自分のチャンネル（トナリ / コトノハト）で公開している動画です。</p>
     </div>
     <a href="https://youtu.be/mUpd4ydi8fA">
       <img src="assets/yt-mUpd4ydi8fA.webp" width="960" height="540" loading="lazy" alt="">
@@ -288,6 +296,7 @@
         <li>複数のMacを登録して切り替える（無料は1台まで）</li>
         <li>ARグラスと外部ディスプレイにMacの画面を映す</li>
         <li>全画面のときに並べるキーを4種類以上選ぶ（無料は3種類まで）</li>
+        <li>⌘のショートカットを8つ以上並べる（無料は7つまで）</li>
       </ul>
     </details>
     <details>

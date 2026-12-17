@@ -39,6 +39,16 @@
 .walk h3 { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 0.25em; }
 .walk .band > h2 + p { margin-top: 0; }
 
+/* 手順6つの図（はじめの文の下）。noteの「最初の設定は、5つ」の図を、このページの6つの手順に合わせてHTMLで組んだもの。
+   上のかっこが「何の準備か」、黒いキーが手順の番号。キーをつなぐ線と、かっこの線は、図の中身として引いている */
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; margin-top: 2.5rem; }
+.map-group > b { display: block; text-align: center; font-size: 0.875rem; line-height: 1.5; }
+.map-group > b::after { content: ""; display: block; height: 0.55rem; margin-top: 0.45rem; border: 2px solid var(--ink); border-bottom: 0; }
+.map ol { position: relative; list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.map ol::before { content: ""; position: absolute; left: 16.66%; right: 16.66%; top: calc(1.1rem - 1px); height: 2px; background: var(--line); }
+.map li { position: relative; text-align: center; font-size: 0.8125rem; font-weight: 700; line-height: 1.55; word-break: normal; }
+.map li kbd { display: grid; width: 2.2rem; height: 2.2rem; margin: 0 auto 0.6rem; font-size: 1rem; font-weight: 700; }
+
 /* 目次: 左の列に固定する */
 .toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 2rem; padding-top: 3.1rem; font-size: 0.9375rem; line-height: 1.6; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
@@ -89,6 +99,7 @@
   .toc { grid-row: auto; position: static; padding: 0 0 3.5rem; font-size: 1rem; }
   .toc a { color: var(--ink); }
   .toc a span { white-space: normal; }
+  .map { display: none; } /* 目次がすぐ下に並ぶ幅では、同じ6つが2回になるので出さない（2026-12-17 本人） */
   .step h2 { display: flex; align-items: flex-start; gap: 0.75rem; }
   .step h2 kbd { position: static; flex: none; margin-top: 0.12rem; }
 }

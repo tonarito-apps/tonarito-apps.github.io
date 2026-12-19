@@ -28,21 +28,35 @@ jobs:
       - name: lftp を入れる
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
+      - name: つながるかを確かめる（ポート21・TLSでのログイン）
+        env:
+          FTP_HOST: ${{ secrets.COTOHATO_FTP_HOST }}
+          FTP_USER: ${{ secrets.COTOHATO_FTP_USER }}
+          FTP_PASS: ${{ secrets.COTOHATO_FTP_PASSWORD }}
+        run: |
+          timeout 15 bash -c "</dev/tcp/$FTP_HOST/21" && echo "ポート21: 開いている" || echo "ポート21: つながらない"
+          curl -sS --max-time 30 --ssl-reqd --list-only --user "$FTP_USER:$FTP_PASS" "ftp://$FTP_HOST/" | head -3 || true
+
       - name: FTPS で写す（サーバー側にしかないファイルは消す）
         env:
           FTP_HOST: ${{ secrets.COTOHATO_FTP_HOST }}
           FTP_USER: ${{ secrets.COTOHATO_FTP_USER }}
           FTP_PASS: ${{ secrets.COTOHATO_FTP_PASSWORD }}
         run: |
-          lftp -e "
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate yes;
-            set net:max-retries 3;
-            set net:timeout 30;
-            mirror -R --delete --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob '.*' remotrackpad/ /;
-            bye
-          " -u "$FTP_USER,$FTP_PASS" "$FTP_HOST"
+          cat > "$RUNNER_TEMP/lftp.rc" <<RC
+          set cmd:fail-exit yes
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set ftp:passive-mode true
+          set net:max-retries 3
+          set net:timeout 30
+          open -u "$FTP_USER","$FTP_PASS" "ftp://$FTP_HOST"
+          mirror -R --delete --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob '.*' remotrackpad/ /
+          bye
+          RC
+          lftp -f "$RUNNER_TEMP/lftp.rc"
+          rm -f "$RUNNER_TEMP/lftp.rc"
 
       - name: 4ページが同じ中身になったかを確かめる
         run: |

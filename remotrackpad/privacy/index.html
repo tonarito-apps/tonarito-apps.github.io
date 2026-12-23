@@ -32,7 +32,7 @@
 <section class="band intro">
   <h1>プライバシーポリシー</h1>
   <p class="lead">RemoTrackpad（iPhone用のアプリと、Mac用のアプリ）は、TONARITOが提供しています。このページでは、RemoTrackpadが扱う情報について説明します。</p>
-  <p class="fine">最終更新日: 2026年12月15日</p>
+  <p class="fine">最終更新日: 2026年12月23日</p>
 </section>
 
 <nav class="toc flat" aria-label="このページの内容">
@@ -57,8 +57,8 @@
   <ul class="rows">
     <li><b>Macの画面と音</b>: Mac用のアプリが取り込み、合言葉でつないだ利用者のiPhoneにだけ送ります。保存はしません</li>
     <li><b>トラックパッドとキーボードの操作</b>: iPhoneから利用者のMacにだけ送ります。保存はしません</li>
-    <li><b>つなぎ先と合言葉</b>: つなぎ先（Macのアドレス）と合言葉は、iPhoneの中に保存します。Macの中には、合言葉を保存します（合言葉はどちらもキーチェーン）</li>
-    <li><b>通信の記録</b>: Mac用のアプリは、つないだiPhoneのTailscaleのアドレスと通信の状態を、Macの中に記録します（14日分まで）。画面の中身と入力した文字は記録しません。開発者には送りません</li>
+    <li><b>つなぎ先と合言葉</b>: つなぎ先（Macのアドレス）と合言葉は、iPhoneの中に保存します。Macの中には、合言葉を保存します（合言葉はどちらもキーチェーン）。同じWi-Fiで登録したMacでは、Macの証明書の指紋・MacのID・Macの名前もiPhoneの中に保存します。Mac用のアプリは、同じWi-Fiでの接続に使う証明書と鍵を、Macのキーチェーンに保存します</li>
+    <li><b>通信の記録</b>: Mac用のアプリは、つないだiPhoneのアドレス（Wi-Fiの中のアドレスか、Tailscaleのアドレス）と通信の状態を、Macの中に記録します（14日分まで）。画面の中身と入力した文字は記録しません。開発者には送りません</li>
     <li><b>設定</b>（画質・キーボードの配列など）: iPhoneの中に保存します</li>
     <li><b>カメラ</b>: iPhone用のアプリで、Macに表示したQRコードを読み取るときだけ使います。映像は保存も送信もしません</li>
   </ul>
@@ -66,7 +66,9 @@
 
 <section class="band" id="network">
   <h2>通信について</h2>
-  <p>iPhoneとMacは、利用者自身のTailscaleのネットワークを通して、直接つながります。通信はTailscaleが暗号化します。直接つながらないときは、Tailscaleの中継サーバーを通ることがありますが、中身は暗号化されたままです。Tailscaleが扱う情報は、<a href="https://tailscale.com/privacy-policy">Tailscale Inc.のプライバシーポリシー</a>をご覧ください。</p>
+  <p>同じWi-Fiで使うときは、iPhoneとMacは同じWi-Fiの中で直接つながります。通信は暗号化し、iPhoneは、登録したMacの証明書を確かめてから接続します。</p>
+  <p>同じWi-Fiで使うときは、接続のたびに、iPhoneが接続中のWi-Fiの中で、登録したMacの名前（ローカルホスト名）を問い合わせます。この名前は、Macの「共有」の設定で変更できます。</p>
+  <p>外出先から使うときは、iPhoneとMacは、利用者自身のTailscaleのネットワークを通して、直接つながります。通信はTailscaleが暗号化します。直接つながらないときは、Tailscaleの中継サーバーを通ることがありますが、中身は暗号化されたままです。Tailscaleが扱う情報は、<a href="https://tailscale.com/privacy-policy">Tailscale Inc.のプライバシーポリシー</a>をご覧ください。</p>
   <p>Mac用のアプリは、新しいバージョンがあるかを確かめるために、1日に1回、GitHub（GitHub, Inc.）にある更新の情報を確認します。アップデートするときは、新しいバージョンもGitHubからダウンロードします。このとき、IPアドレスと、アプリの名前とバージョンなど通信に必要な情報がGitHubに伝わります。個人を特定する情報や、Macの中のデータは送りません。GitHubが扱う情報は、<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub, Inc.のプライバシーステートメント</a>をご覧ください。</p>
 </section>
 

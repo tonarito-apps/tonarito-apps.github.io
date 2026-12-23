@@ -53,14 +53,22 @@
   <ul class="rows">
     <li>iPhone（iOS 17以降）</li>
     <li>Mac（macOS 14以降）</li>
-    <li>Tailscale（iPhoneとMacの両方にインストールします）</li>
     <li><a href="../#download">Mac用のRemoTrackpad</a></li>
+    <li>Tailscale（外出先からも使う場合は必要です。iPhoneとMacの両方に入れます）</li>
   </ul>
 </section>
 
 <section class="band" id="trouble">
   <h2>つながらないとき</h2>
   <p>次の順番で確かめてください。</p>
+  <h3 class="sub">同じWi-Fiで使っているとき</h3>
+  <ol class="do">
+    <li>MacとiPhoneが、同じWi-Fiに接続しているか（ゲスト用のWi-Fiでは、機器どうしの通信が止められていることがあります）</li>
+    <li>Macがスリープしていないか</li>
+    <li>MacのメニューバーのRemoTrackpadで、「同じWi-Fiからの接続を受け付ける」にチェックが付いているか</li>
+    <li>iPhoneのRemoTrackpadに「ローカルネットワークへのアクセスが許可されていません。」と表示されていないか（表示されていたら、その文を押して設定を開き、「ローカルネットワーク」をオンにします）</li>
+  </ol>
+  <h3 class="sub">Tailscaleで使っているとき</h3>
   <ol class="do">
     <li>iPhoneとMacの両方で、Tailscaleがオンになっているか</li>
     <li>Macのメニューバーに、RemoTrackpadのアイコンが表示されているか</li>

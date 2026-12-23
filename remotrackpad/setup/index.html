@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>はじめてのつなぎ方（Tailscaleの入れ方から）｜RemoTrackpad</title>
-<meta name="description" content="RemoTrackpadを使いはじめるまでの手順です。Tailscaleを入れるところから、iPhoneにMacの画面が出るまでを順番に説明します。">
+<title>はじめてのつなぎ方｜RemoTrackpad</title>
+<meta name="description" content="RemoTrackpadを使いはじめるまでの手順です。Mac用のアプリを入れるところから、iPhoneにMacの画面が表示されるまでを順番に説明します。">
 <meta name="theme-color" content="#e8e9ec">
 <link rel="canonical" href="https://tonarito-apps.github.io/remotrackpad/setup/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -22,8 +22,8 @@
     <span>RemoTrackpad</span>
   </a>
   <nav aria-label="ページ内">
-    <a href="#tailscale-iphone">Tailscale</a>
     <a href="#connect">つなぐ</a>
+    <a href="#outside">外出先から使う</a>
     <a href="#trouble">つながらないとき</a>
     <a class="btn small" href="../#download">ダウンロード</a>
   </nav>
@@ -33,41 +33,106 @@
 
 <section class="band intro">
   <h1>はじめてのつなぎ方</h1>
-  <p class="lead">RemoTrackpadは、iPhoneとMacをTailscaleというアプリでつなぎます。このページでは、Tailscaleを入れるところから、iPhoneにMacの画面が出るまでを順番に説明します。</p>
-  <div class="map" role="img" aria-label="手順は6つ。1から3はTailscaleの準備（iPhoneにTailscale、MacにTailscale、ネットワークを確かめる）。4から6はRemoTrackpadの準備（Mac用のRemoTrackpad、Macで2つ許可、iPhoneとつなぐ）">
-    <div class="map-group">
-      <b>Tailscaleの準備</b>
-      <ol>
-        <li><kbd>1</kbd>iPhoneに<br>Tailscale</li>
-        <li><kbd>2</kbd>Macに<br>Tailscale</li>
-        <li><kbd>3</kbd>ネットワークを<br>確かめる</li>
-      </ol>
-    </div>
+  <p class="lead">RemoTrackpadは、MacとiPhoneが同じWi-Fiにあれば、このページの手順1〜3で使えます。外出先からも使うときは、先に<a href="#outside">「外出先からも使うとき」</a>のTailscaleの準備をしてから、手順1に進みます。</p>
+  <div class="map" role="img" aria-label="手順は3つ（Mac用のRemoTrackpadを入れる、つなぎ方を選んで2つ許可する、iPhoneとつなぐ）。外出先からも使うときは、先にTailscaleの準備が3つ（iPhoneにTailscale、MacにTailscale、ネットワークを確かめる）">
     <div class="map-group">
       <b>RemoTrackpadの準備</b>
       <ol>
-        <li><kbd>4</kbd>Mac用の<br>RemoTrackpad</li>
-        <li><kbd>5</kbd>Macで<br>2つ許可</li>
-        <li><kbd>6</kbd>iPhoneと<br>つなぐ</li>
+        <li><kbd>1</kbd>Mac用の<br>RemoTrackpad</li>
+        <li><kbd>2</kbd>つなぎ方を選び<br>2つ許可</li>
+        <li><kbd>3</kbd>iPhoneと<br>つなぐ</li>
+      </ol>
+    </div>
+    <div class="map-group">
+      <b>外出先からも使うとき</b>
+      <ol>
+        <li><kbd>A</kbd>iPhoneに<br>Tailscale</li>
+        <li><kbd>B</kbd>Macに<br>Tailscale</li>
+        <li><kbd>C</kbd>ネットワークを<br>確かめる</li>
       </ol>
     </div>
   </div>
 </section>
 
 <nav class="toc" aria-label="このページの手順">
-  <a class="plain" href="#about">Tailscaleとは</a>
   <ol>
-    <li><a href="#tailscale-iphone"><kbd>1</kbd><span>iPhoneにTailscaleを入れる</span></a></li>
-    <li><a href="#tailscale-mac"><kbd>2</kbd><span>MacにTailscaleを入れる</span></a></li>
-    <li><a href="#check"><kbd>3</kbd><span>同じネットワークにいるか確かめる</span></a></li>
-    <li><a href="#mac-app"><kbd>4</kbd><span>Mac用のRemoTrackpadを入れる</span></a></li>
-    <li><a href="#permit"><kbd>5</kbd><span>Macで2つ許可する</span></a></li>
-    <li><a href="#connect"><kbd>6</kbd><span>iPhoneとつなぐ</span></a></li>
+    <li><a href="#mac-app"><kbd>1</kbd><span>Mac用のRemoTrackpadを入れる</span></a></li>
+    <li><a href="#permit"><kbd>2</kbd><span>つなぎ方を選んで、2つ許可する</span></a></li>
+    <li><a href="#connect"><kbd>3</kbd><span>iPhoneとつなぐ</span></a></li>
+  </ol>
+  <a class="plain" href="#outside">外出先からも使うとき</a>
+  <ol>
+    <li><a href="#tailscale-iphone"><kbd>A</kbd><span>iPhoneにTailscaleを入れる</span></a></li>
+    <li><a href="#tailscale-mac"><kbd>B</kbd><span>MacにTailscaleを入れる</span></a></li>
+    <li><a href="#check"><kbd>C</kbd><span>同じネットワークにいるか確かめる</span></a></li>
   </ol>
   <a class="plain" href="#trouble">つながらないとき</a>
 </nav>
 
 <div class="flow">
+
+<section class="band step" id="mac-app">
+  <h2><kbd>1</kbd><span>Mac用のRemoTrackpadを入れる</span></h2>
+  <ol class="do">
+    <li><a href="https://github.com/tonarito-apps/RemoTrackpad/releases/download/v1.3.0/RemoTrackpad-1.3.0.dmg">Mac用のRemoTrackpad（RemoTrackpad-1.3.0.dmg）</a>をダウンロードします。</li>
+    <li>dmgを開いて、RemoTrackpadを「アプリケーション」フォルダに入れます。</li>
+    <li>RemoTrackpadを起動します。画面のいちばん上の右側（メニューバー）にRemoTrackpadのアイコンが表示され、ウインドウが開きます。</li>
+  </ol>
+  <figure class="shot mid">
+    <img src="img/mac-dmg.webp" width="1000" height="705" loading="lazy" alt="dmgを開いたウインドウ。左にRemoTrackpad、右にアプリケーションフォルダ">
+    <figcaption>dmgを開いたところ。左のRemoTrackpadを、右の「アプリケーション」フォルダへドラッグします</figcaption>
+  </figure>
+  <p class="fine">次からは、Macにログインしたときに自動で起動します。メニューの「ログイン時に起動」で切り替えられます。</p>
+</section>
+
+<section class="band step" id="permit">
+  <h2><kbd>2</kbd><span>つなぎ方を選んで、2つ許可する</span></h2>
+  <p>RemoTrackpadを起動すると開くウインドウで、上から順に進めます。</p>
+  <ol class="do">
+    <li>「つなぎ方を選ぶ」で、「同じWi-Fiで使う」か「外出先からも使う」を選びます。あとから変更できます。</li>
+    <li>Macが許可を求めます。「システム設定 &gt; プライバシーとセキュリティ」で、次の2つの項目で、RemoTrackpadをオンにします。</li>
+  </ol>
+  <ul class="rows">
+    <li>画面とシステムオーディオの録音（Macの画面をiPhoneに映すため）</li>
+    <li>アクセシビリティ（iPhoneからMacを操作するため）</li>
+  </ul>
+  <figure class="shot mid round">
+    <img src="img/mac-window-route.webp" width="880" height="1314" loading="lazy" alt="Mac用のRemoTrackpadを開くと表示されるウインドウ。つなぎ方を選ぶ、画面収録、アクセシビリティ、iPhoneとつなぐの4つの手順が並んでいる">
+    <figcaption>Mac用のRemoTrackpadを開くと表示されるウインドウ。上から順に進めます</figcaption>
+  </figure>
+  <p>許可できたかは、メニューバーのRemoTrackpadのアイコンを押すと確認できます。「画面収録: 許可済み」「操作（アクセシビリティ）: 許可済み」と表示されていれば大丈夫です。「未許可」と表示されている行を押すと、その設定が開きます。</p>
+  <div class="note"><b>つまずきやすい所</b><p>許可したのにMacの画面が映らないときは、メニューの「RemoTrackpad を終了」で一度終了して、もう一度開いてください。</p></div>
+</section>
+
+<section class="band step" id="connect">
+  <h2><kbd>3</kbd><span>iPhoneとつなぐ</span></h2>
+  <ol class="do">
+    <li>iPhoneに<a href="https://apps.apple.com/jp/app/remotrackpad/id6833307389">App StoreのRemoTrackpad</a>を入れます。</li>
+    <li>MacとiPhoneを、同じWi-Fiに接続します（外出先からも使うときは、iPhoneとMacのTailscaleをオンにします）。</li>
+    <li>MacのメニューバーにあるRemoTrackpadのアイコンを押して、「iPhoneとつなぐ（QRコードを表示）…」を選びます。</li>
+    <li>iPhoneのRemoTrackpadで「QRコードを読み取る」を押して、Macに表示されたQRコードを読み取ります。</li>
+    <li>iPhoneにMacの画面が表示されたら、接続できています。</li>
+  </ol>
+  <figure class="shot mid round">
+    <img src="img/mac-window-ready.webp" width="880" height="1400" loading="lazy" alt="Mac用のRemoTrackpadのウインドウ。「iPhoneとつなぐ」の欄に「QRコードを表示…」のボタンがある">
+    <figcaption>QRコードは、RemoTrackpadのウインドウの「QRコードを表示…」からも表示できます（アドレスは隠しています）</figcaption>
+  </figure>
+  <figure class="shot round">
+    <img src="img/photo-connected.webp" width="1280" height="720" loading="lazy" alt="うしろのMacの画面と同じ画面が、手元のiPhoneに表示されている">
+    <figcaption>Macと同じ画面が、手元のiPhoneに表示されれば完了です</figcaption>
+  </figure>
+  <p class="fine">iPhoneのRemoTrackpadをはじめて開くと、この手順をアプリの中でも順番に案内します。</p>
+  <ul class="rows">
+    <li>QRコードには合言葉が入っています。人に見せないでください。QRコードのウインドウは2分で閉じます</li>
+    <li>カメラで読み取れないときは、QRコードのウインドウの「かわりにURLをコピー」を押して、iPhoneのRemoTrackpadに貼り付けます</li>
+    <li>同じWi-Fiで使うときは、iPhoneが「ローカルネットワーク」の使用の許可を求めます。許可してください</li>
+  </ul>
+</section>
+
+<section class="band" id="outside">
+  <h2>外出先からも使うとき</h2>
+  <p>家の外からも使うときは、iPhoneとMacにTailscaleを入れます。Macのウインドウの「つなぎ方を選ぶ」では、「外出先からも使う」を選びます。手順3でQRコードを読み取る前に、下のA〜Cを済ませてください。</p>
+</section>
 
 <section class="band" id="about">
   <h2>Tailscaleとは</h2>
@@ -93,7 +158,7 @@
 </section>
 
 <section class="band step" id="tailscale-iphone">
-  <h2><kbd>1</kbd><span>iPhoneにTailscaleを入れる</span></h2>
+  <h2><kbd>A</kbd><span>iPhoneにTailscaleを入れる</span></h2>
   <ol class="do">
     <li>iPhoneの<a href="https://apps.apple.com/jp/app/tailscale/id1470499037">App StoreでTailscale</a>を入れます。</li>
     <li>Tailscaleを開いて「Get Started」を押します。</li>
@@ -113,12 +178,12 @@
 </section>
 
 <section class="band step" id="tailscale-mac">
-  <h2><kbd>2</kbd><span>MacにTailscaleを入れる</span></h2>
+  <h2><kbd>B</kbd><span>MacにTailscaleを入れる</span></h2>
   <ol class="do">
     <li>Macの<a href="https://apps.apple.com/jp/app/tailscale/id1475387142">App StoreでTailscale</a>を入れます。</li>
     <li>Tailscaleを開くと、VPN構成の追加を求められるので、許可します。</li>
     <li>メニューバーのTailscaleのアイコンを押して<span style="white-space:nowrap">「Log in…」</span>を選びます。ブラウザが開くので、iPhoneと同じアカウントでログインします。</li>
-    <li>メニューバーのTailscaleのアイコンを押して、「Connected」と出ていればつながっています。</li>
+    <li>メニューバーのTailscaleのアイコンを押して、「Connected」と表示されていれば、接続できています。</li>
   </ol>
   <figure class="shot round narrow">
     <img src="img/ts-mac-menu.webp" width="730" height="640" loading="lazy" alt="MacのメニューバーのTailscaleのメニュー。Connectedと表示されている">
@@ -129,9 +194,9 @@
 </section>
 
 <section class="band step" id="check">
-  <h2><kbd>3</kbd><span>同じネットワークにいるか確かめる</span></h2>
+  <h2><kbd>C</kbd><span>同じネットワークにいるか確かめる</span></h2>
   <ol class="do">
-    <li>iPhoneのTailscaleを開きます。端末の一覧にMacの名前が出ていれば大丈夫です。</li>
+    <li>iPhoneのTailscaleを開きます。端末の一覧にMacの名前が表示されていれば大丈夫です。</li>
     <li>Macでは、メニューバーのTailscaleのアイコンを押して「Open Tailscale」を選ぶと、端末の一覧のウインドウが開きます。iPhoneの名前があれば大丈夫です。</li>
   </ol>
   <figure class="shot phone">
@@ -142,73 +207,30 @@
     <img src="img/ts-mac-list.webp" width="1280" height="840" loading="lazy" alt="Mac用のTailscaleの端末の一覧のウインドウ">
     <figcaption>Mac用のTailscale。iPhoneと同じ端末が表示されていれば問題ありません（名前とアドレスは隠しています）</figcaption>
   </figure>
-  <div class="note"><b>つまずきやすい所</b><p>相手の名前が出ないときは、iPhoneとMacで別のアカウントにログインしていることがあります。別のアカウントだと、相手の端末が表示されません。どちらかでログアウトして、同じアカウントでログインし直してください。ログインに使うサービス（GoogleやAppleなど）も同じにしてください。</p></div>
+  <div class="note"><b>つまずきやすい所</b><p>相手の名前が表示されないときは、iPhoneとMacで別のアカウントにログインしていることがあります。別のアカウントだと、相手の端末が表示されません。どちらかでログアウトして、同じアカウントでログインし直してください。ログインに使うサービス（GoogleやAppleなど）も同じにしてください。</p></div>
   <figure class="shot">
     <img src="img/fig-account.webp" width="1280" height="440" loading="lazy" alt="iPhoneとMacが同じアカウントなら同じネットワークに追加される。別のアカウントだと相手の端末が表示されない">
   </figure>
 </section>
 
-<section class="band step" id="mac-app">
-  <h2><kbd>4</kbd><span>Mac用のRemoTrackpadを入れる</span></h2>
-  <ol class="do">
-    <li><a href="https://github.com/tonarito-apps/RemoTrackpad/releases/download/v1.2.4/RemoTrackpad-1.2.4.dmg">Mac用のRemoTrackpad（RemoTrackpad-1.2.4.dmg）</a>をダウンロードします。</li>
-    <li>dmgを開いて、RemoTrackpadを「アプリケーション」フォルダに入れます。</li>
-    <li>RemoTrackpadを起動します。画面のいちばん上の右側（メニューバー）に、RemoTrackpadのアイコンが出ます。</li>
-  </ol>
-  <figure class="shot mid">
-    <img src="img/mac-dmg.webp" width="1000" height="705" loading="lazy" alt="dmgを開いたウインドウ。左にRemoTrackpad、右にアプリケーションフォルダ">
-    <figcaption>dmgを開いたところ。左のRemoTrackpadを、右の「アプリケーション」フォルダへドラッグします</figcaption>
-  </figure>
-  <p class="fine">次からは、Macにログインしたときに自動で起動します。メニューの「ログイン時に起動」で切り替えられます。</p>
-</section>
-
-<section class="band step" id="permit">
-  <h2><kbd>5</kbd><span>Macで2つ許可する</span></h2>
-  <p>初めて起動すると、Macが許可を求めます。「システム設定 &gt; プライバシーとセキュリティ」で、次の2つの項目で、RemoTrackpadをオンにします。</p>
-  <ul class="rows">
-    <li>画面とシステムオーディオの録音（Macの画面をiPhoneに映すため）</li>
-    <li>アクセシビリティ（iPhoneからMacを操作するため）</li>
-  </ul>
-  <figure class="shot mid">
-    <img src="img/mac-welcome.webp" width="884" height="1088" loading="lazy" alt="Mac用のRemoTrackpadを開くと表示されるウインドウ。Tailscale、画面収録、アクセシビリティ、iPhoneとつなぐの4つの手順が並んでいる">
-    <figcaption>Mac用のRemoTrackpadを開くと表示されるウインドウ。上から順に進めます</figcaption>
-  </figure>
-  <p>許可できたかは、メニューバーのRemoTrackpadのアイコンを押すと確認できます。「画面収録: 許可済み」「操作（アクセシビリティ）: 許可済み」と出ていれば大丈夫です。「未許可」と出ている行を押すと、その設定が開きます。</p>
-  <div class="note"><b>つまずきやすい所</b><p>許可したのにMacの画面が映らないときは、メニューの「RemoTrackpad を終了」で一度終了して、もう一度開いてください。</p></div>
-</section>
-
-<section class="band step" id="connect">
-  <h2><kbd>6</kbd><span>iPhoneとつなぐ</span></h2>
-  <ol class="do">
-    <li>iPhoneに<a href="https://apps.apple.com/jp/app/remotrackpad/id6833307389">App StoreのRemoTrackpad</a>を入れます。</li>
-    <li>Macのメニューバーにある RemoTrackpadのアイコンを押して、「iPhoneとつなぐ（QRコードを表示）…」を選びます。</li>
-    <li>iPhoneのRemoTrackpadで「QRコードを読み取る」を押して、Macに出たQRコードを読み取ります。</li>
-    <li>iPhoneにMacの画面が出たら、つながっています。</li>
-  </ol>
-  <figure class="shot">
-    <img src="img/mac-qr.webp" width="1280" height="739" loading="lazy" alt="Mac用のRemoTrackpadのウインドウと、QRコードのウインドウ">
-    <figcaption>Macに表示されるQRコード（QRコードは隠しています）。左のウインドウの「QRコードを表示…」からも表示できます</figcaption>
-  </figure>
-  <figure class="shot round">
-    <img src="img/photo-connected.webp" width="1280" height="720" loading="lazy" alt="うしろのMacの画面と同じ画面が、手元のiPhoneに表示されている">
-    <figcaption>Macと同じ画面が、手元のiPhoneに表示されれば完了です</figcaption>
-  </figure>
-  <p class="fine">iPhoneのRemoTrackpadをはじめて開くと、この手順をアプリの中でも順番に案内します。</p>
-  <ul class="rows">
-    <li>QRコードには合言葉が入っています。人に見せないでください。QRコードのウインドウは2分で閉じます</li>
-    <li>カメラで読み取れないときは、QRコードのウインドウの「かわりにURLをコピー」を押して、iPhoneのRemoTrackpadに貼り付けます</li>
-    <li>つなぐときに、iPhoneが「ローカルネットワーク」の使用の許可を求めることがあります。そのときは許可してください</li>
-  </ul>
-</section>
-
 <section class="band" id="trouble">
   <h2>つながらないとき</h2>
+  <h3 class="sub">同じWi-Fiで使っているとき</h3>
   <ul class="facts">
-    <li><h3>Tailscaleがオフになっている</h3><p>iPhoneとMacの両方でTailscaleを開いて、「Connected」になっているかを見ます。Macのメニューに「Tailscaleのアドレスが見つかりません」と出ているときは、MacのTailscaleがオフです。</p></li>
-    <li><h3>別のアカウントでログインしている</h3><p>iPhoneとMacのTailscaleで、相手の名前が出ているかを見ます。出ていなければ、<a href="#check">3の手順</a>で同じアカウントにそろえます。</p></li>
+    <li><h3>MacとiPhoneが同じWi-Fiに接続していない</h3><p>MacとiPhoneが、同じWi-Fiに接続しているかを確かめます。ゲスト用のWi-Fiでは、機器どうしの通信が止められていることがあります。</p></li>
+    <li><h3>Macで受け付けがオフになっている</h3><p>MacのメニューバーのRemoTrackpadのアイコンを押して、「同じWi-Fiからの接続を受け付ける」にチェックが付いているかを確かめます。</p></li>
+    <li><h3>iPhoneでローカルネットワークがオフになっている</h3><p>iPhoneのRemoTrackpadに「ローカルネットワークへのアクセスが許可されていません。」と表示されたら、その文を押して設定を開き、「ローカルネットワーク」をオンにします。</p></li>
+  </ul>
+  <h3 class="sub">外出先からも使っているとき（Tailscale）</h3>
+  <ul class="facts">
+    <li><h3>Tailscaleがオフになっている</h3><p>iPhoneとMacの両方でTailscaleを開いて、「Connected」になっているかを見ます。Macのメニューに「Tailscaleのアドレスが見つかりません」と表示されているときは、MacのTailscaleがオフです。</p></li>
+    <li><h3>別のアカウントでログインしている</h3><p>iPhoneとMacのTailscaleで、相手の名前が表示されているかを見ます。表示されていなければ、<a href="#check">Cの手順</a>で同じアカウントにそろえます。</p></li>
     <li><h3>iPhoneでほかのVPNを使っている</h3><p>iPhoneは、同時に動かせるVPNが1つだけです。ほかのVPNのアプリをオンにすると、Tailscaleは使えなくなります。</p></li>
-    <li><h3>Macがスリープしている</h3><p>Mac本体がスリープしていると、つながりません。MacでRemoTrackpadが起動しているかは、メニューバーのアイコンで確認できます。</p></li>
     <li><h3>しばらく使っていなかった</h3><p>Tailscaleのログインには期限があります（初期設定では180日）。期限が切れるとつながらなくなるので、Tailscaleを開いてログインし直します。</p></li>
+  </ul>
+  <h3 class="sub">どちらの場合も</h3>
+  <ul class="facts">
+    <li><h3>Macがスリープしている</h3><p>Mac本体がスリープしていると、つながりません。MacでRemoTrackpadが起動しているかは、メニューバーのアイコンで確認できます。</p></li>
     <li><h3>それでもつながらない</h3><p><a href="../support/">サポートのページ</a>から問い合わせてください。</p></li>
   </ul>
   <p class="fine">Tailscaleの手順は、2026年12月15日に、Tailscaleの公式の説明とMac用のTailscale 1.106.4で確かめました。Tailscaleの画面は、今後変わることがあります。</p>
